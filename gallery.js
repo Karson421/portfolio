@@ -1,101 +1,83 @@
+import { bindGallery } from './viewer.js?v=1';
+
 const $ = (selector) => document.querySelector(selector);
-const dialog = $('dialog');
-let step;
-function swipe(target, move) {
-  let start;
-  target.addEventListener(
-    'touchstart',
-    (e) => {
-      start = e.touches.length === 1 ? e.touches[0] : null;
-    },
-    { passive: true },
-  );
-  target.addEventListener('touchend', (e) => {
-    if (!start) return;
-    const dx = e.changedTouches[0].clientX - start.clientX,
-      dy = e.changedTouches[0].clientY - start.clientY;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) move(dx < 0 ? 1 : -1);
-    start = null;
-  });
-}
-for (const project of document.querySelectorAll('.project')) {
-  const shots = [...project.querySelectorAll('.shot')];
-  const buttons = [...project.querySelectorAll('.choices button')];
-  let current = 0;
-  function select(index) {
-    current = (index + shots.length) % shots.length;
-    const shot = shots[current],
-      image = shot.querySelector('img');
-    shots.forEach((el, i) => (el.hidden = i !== current));
-    buttons.forEach((el, i) => el.setAttribute('aria-pressed', String(i === current)));
-    project.querySelector('.caption').textContent = shot.dataset.caption;
-    if (dialog.open) {
-      $('dialog img').src = image.src;
-      $('dialog img').alt = image.alt;
-      $('dialog span').textContent = image.alt;
-    }
-  }
-  const preferred = { arcana: 2, pinkbook: 1 }[project.id] || 0;
-  const screen = new URLSearchParams(location.search).get('screen');
-  select(
-    screen !== null && /^[0-9]+$/.test(screen) && Number(screen) < shots.length
-      ? Number(screen)
-      : preferred,
-  );
-  const move = (delta) => select(current + delta);
-  buttons.forEach((el, i) => (el.onclick = () => select(i)));
-  shots.forEach(
-    (el, i) =>
-      (el.onclick = (e) => {
-        if (!dialog.showModal || e.metaKey || e.ctrlKey) return;
-        e.preventDefault();
-        step = move;
-        dialog.showModal();
-        select(i);
-        dialog.onclose = () => shots[current].focus({ preventScroll: true });
-      }),
-  );
-  swipe(project.querySelector('.screen'), move);
-  project.querySelector('.strip').classList.add('ready');
-}
-$('#prev').onclick = () => step(-1);
-$('#next').onclick = () => step(1);
-$('#close').onclick = () => dialog.close();
-dialog.onclick = (e) => {
-  if (e.target === dialog) dialog.close();
-};
-dialog.onkeydown = (e) => {
-  if (e.key === 'ArrowLeft') step(-1);
-  if (e.key === 'ArrowRight') step(1);
-};
-swipe(dialog, (delta) => step(delta));
+try {
+  if (localStorage.getItem('prism-motion') === 'off') document.body.classList.add('still');
+} catch {}
 
-const recording = document.querySelector('.walk details');
+const project = $('.opening .project');
+const shots = [...project.querySelectorAll('.shot')];
+const buttons = [...project.querySelectorAll('.choices button')];
+const preferred = { arcana: 2, pinkbook: 1 }[project.id] || 0;
+const url = new URL(location.href);
+const screen = url.searchParams.get('screen');
+const initial = /^\d+$/.test(screen) && Number(screen) < shots.length ? Number(screen) : preferred;
+
+function showShot(index) {
+  shots.forEach((shot, i) => { shot.hidden = i !== index; });
+  $('.showcase .caption').textContent = shots[index].dataset.caption;
+}
+showShot(initial);
+buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === initial)));
+bindGallery({
+  name: $('h1').textContent.trim(),
+  surface: $('.screen'),
+  activeLink: () => $('.shot:not([hidden])'),
+  enlarge: $('#enlarge'),
+  items: shots.map((shot, i) => ({
+    title: buttons[i].textContent.trim(),
+    src: shot.href,
+    alt: shot.querySelector('img').alt,
+  })),
+  buttons,
+  initial,
+  render(index) {
+    showShot(index);
+    const current = new URL(location.href);
+    current.searchParams.set('screen', index);
+    // A fast sequence of swipes can reach WebKit’s history write limit.
+    try {
+      history.replaceState(history.state, '', current);
+    } catch (error) {
+      if (error.name !== 'SecurityError') throw error;
+    }
+  },
+});
+$('.strip').classList.add('ready');
+
+const nodes = document.querySelectorAll('[data-node]');
+const explanations = document.querySelectorAll('.explain p');
+nodes.forEach((button, index) => {
+  button.onclick = () => {
+    nodes.forEach((el, i) => el.setAttribute('aria-pressed', String(index === i)));
+    explanations.forEach((text, i) => { text.hidden = index !== i; });
+  };
+});
+
+const recording = $('.walk details');
+const video = recording.querySelector('video');
+const chapters = [...recording.querySelectorAll('[data-time]')];
+function revealWalkthrough() {
+  if (location.hash === '#walkthrough') recording.open = true;
+}
+revealWalkthrough();
+window.addEventListener('hashchange', revealWalkthrough);
+$('a[href="#walkthrough"]').onclick = () => { recording.open = true; };
 recording.ontoggle = () => {
-  if (!recording.open) recording.querySelector('video').pause();
+  if (!recording.open) video.pause();
 };
-$('#enlarge').onclick = () => {
-  const active = $('.shot:not([hidden])');
-  active.focus({ preventScroll: true });
-  active.click();
-  dialog.onclose = () => $('#enlarge').focus({ preventScroll: true });
-};
-
-document.querySelectorAll('.walk details').forEach((panel) => {
-  const video = panel.querySelector('video');
-  const chapters = [...panel.querySelectorAll('[data-time]')];
-  if (!video || !chapters.length) return;
-  for (const button of chapters) {
-    button.addEventListener('click', () => {
-      video.currentTime = Number(button.dataset.time);
-      video.play().catch(() => video.focus());
+for (const button of chapters) {
+  button.addEventListener('click', () => {
+    video.currentTime = Number(button.dataset.time);
+    video.play().catch(() => {
+      if (recording.open) video.focus();
     });
-  }
-  video.addEventListener('timeupdate', () => {
-    const current = chapters.filter(button => Number(button.dataset.time) <= video.currentTime).pop();
-    for (const button of chapters) {
-      if (button === current) button.setAttribute('aria-current', 'time');
-      else button.removeAttribute('aria-current');
-    }
   });
+}
+video.addEventListener('timeupdate', () => {
+  const current = chapters.filter(button => Number(button.dataset.time) <= video.currentTime).pop();
+  for (const button of chapters) {
+    if (button === current) button.setAttribute('aria-current', 'time');
+    else button.removeAttribute('aria-current');
+  }
 });

@@ -9,8 +9,8 @@
   <link rel="preload" href="assets/inter.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="icon" type="image/png" href="assets/ks.png" />
   <link rel="icon" type="image/svg+xml" href="assets/ks.svg" /><title>Karson Sun · Selected Work</title>
-  <link rel="stylesheet" href="style.css?v=15" />
-  <link rel="stylesheet" href="edition.css?v=12" />
+  <link rel="stylesheet" href="style.css?v=16" />
+  <link rel="stylesheet" href="edition.css?v=13" />
   <body id="top">
     <header>
       <a class="mark" href="#top" aria-label="Karson Sun home">Karson Sun.</a>
@@ -18,6 +18,7 @@
         <a class="gh" href="#about">About</a>
         <a class="gh" href="#education">Education</a>
         <a href="#work">Work</a>
+        <a class="gh" href="#play">Playground</a>
         <a href="profile.html">Résumé</a>
         <a class="gh" href="https://github.com/Karson421">GitHub ↗</a>
         <a href="#contact">Contact</a>
@@ -41,7 +42,7 @@
         <div class="about-intro">
           <figure class="photo">
             <img
-              src="assets/karson.png?v=2"
+              src="assets/karson.png?v=2" decoding="async" fetchpriority="low"
               width="1448"
               height="2172"
               alt="Karson Sun in afternoon sunlight"
@@ -196,49 +197,21 @@
             </div>
           </div>
           <div class="scene">
-            <a class="preview" hidden href="work/tavola/" aria-label="Open Tavöla project page"
+            <a class="preview" hidden href="work/tavola/" aria-label="Enlarge Tavöla interface" aria-haspopup="dialog"
               ><img
                 src="assets/tavola.jpg?v=2"
                 alt="Tavöla recipe library and fridge photo upload"
                 loading="lazy"
                 width="1280"
                 height="800"
-              /><span aria-hidden="true">↗</span></a
+              /><span aria-hidden="true">＋</span></a
             >
             <div class="peek" hidden role="group" aria-label="Preview screens">
-              <button
-                aria-pressed="true"
-                data-screen="0"
-                data-slug="tavola"
-                data-src="assets/tavola.jpg?v=2"
-                data-alt="Tavöla — Discover"
-              >
-                Discover</button
-              ><button
-                aria-pressed="false"
-                data-screen="1"
-                data-slug="tavola"
-                data-src="assets/fridge.jpg"
-                data-alt="Tavöla — Photo"
-              >
-                Photo</button
-              ><button
-                aria-pressed="false"
-                data-screen="2"
-                data-slug="tavola"
-                data-src="assets/plan.jpg?v=2"
-                data-alt="Tavöla — Plan"
-              >
-                Plan</button
-              ><button
-                aria-pressed="false"
-                data-screen="3"
-                data-slug="tavola"
-                data-src="assets/larder-mobile.jpg"
-                data-alt="Tavöla — Mobile"
-              >
-                Mobile
-              </button>
+              <button aria-pressed="true" data-screen="0" data-slug="tavola" data-src="assets/tavola.jpg?v=2" data-alt="Tavöla — Discover">Discover</button>
+              <button aria-pressed="false" data-screen="1" data-slug="tavola" data-src="assets/fridge.jpg" data-alt="Tavöla — Photo">Photo</button>
+              <button aria-pressed="false" data-screen="2" data-slug="tavola" data-src="assets/plan.jpg?v=2" data-alt="Tavöla — Plan">Plan</button>
+              <button aria-pressed="false" data-screen="3" data-slug="tavola" data-src="assets/larder-mobile.jpg" data-alt="Tavöla — Mobile">Mobile</button>
+              <button aria-pressed="false" data-screen="4" data-slug="tavola" data-src="assets/tavola-cook.jpg" data-alt="Tavöla — Cook">Cook</button>
             </div>
             <div class="experiment">
               <div class="dish">
@@ -310,41 +283,19 @@
             </div>
           </div>
           <div class="scene">
-            <a class="preview" hidden href="work/arcanaverse/" aria-label="Open ArcanaVerse project page"
+            <a class="preview" hidden href="work/arcanaverse/" aria-label="Enlarge ArcanaVerse interface" aria-haspopup="dialog"
               ><img
                 src="assets/reading.jpg"
                 alt="Personalised interpretation of a three-card spread"
                 loading="lazy"
                 width="1280"
                 height="800"
-              /><span aria-hidden="true">↗</span></a
+              /><span aria-hidden="true">＋</span></a
             >
             <div class="peek" hidden role="group" aria-label="Preview screens">
-              <button
-                aria-pressed="true"
-                data-screen="2"
-                data-slug="arcanaverse"
-                data-src="assets/reading.jpg"
-                data-alt="ArcanaVerse — Reading"
-              >
-                Reading</button
-              ><button
-                aria-pressed="false"
-                data-screen="0"
-                data-slug="arcanaverse"
-                data-src="assets/question.jpg"
-                data-alt="ArcanaVerse — Question"
-              >
-                Question</button
-              ><button
-                aria-pressed="false"
-                data-screen="1"
-                data-slug="arcanaverse"
-                data-src="assets/draw.jpg"
-                data-alt="ArcanaVerse — Draw"
-              >
-                Draw
-              </button>
+              <button aria-pressed="false" data-screen="0" data-slug="arcanaverse" data-src="assets/question.jpg" data-alt="ArcanaVerse — Question">Question</button>
+              <button aria-pressed="false" data-screen="1" data-slug="arcanaverse" data-src="assets/draw.jpg" data-alt="ArcanaVerse — Draw">Draw</button>
+              <button aria-pressed="true" data-screen="2" data-slug="arcanaverse" data-src="assets/reading.jpg" data-alt="ArcanaVerse — Reading">Reading</button>
             </div>
             <div class="experiment">
               <div class="oracle">
@@ -388,43 +339,36 @@
             </div>
           </div>
           <div class="scene">
-            <a class="preview" hidden href="work/pinkbook/" aria-label="Open Pinkbook project page"
+            <a class="preview" hidden href="work/pinkbook/" aria-label="Enlarge Pinkbook interface" aria-haspopup="dialog"
               ><img
                 src="assets/stories.jpg"
                 alt="Pinkbook writer’s journal and story search"
                 loading="lazy"
                 width="1280"
                 height="800"
-              /><span aria-hidden="true">↗</span></a
+              /><span aria-hidden="true">＋</span></a
             >
             <div class="peek" hidden role="group" aria-label="Preview screens">
-              <button
-                aria-pressed="true"
-                data-screen="1"
-                data-slug="pinkbook"
-                data-src="assets/stories.jpg"
-                data-alt="Pinkbook — Your stories"
-              >
-                Your stories</button
-              ><button
-                aria-pressed="false"
-                data-screen="0"
-                data-slug="pinkbook"
-                data-src="assets/pinkbook.jpg"
-                data-alt="Pinkbook — Explore"
-              >
-                Explore
-              </button>
+              <button aria-pressed="false" data-screen="0" data-slug="pinkbook" data-src="assets/pinkbook.jpg" data-alt="Pinkbook — Explore">Explore</button>
+              <button aria-pressed="true" data-screen="1" data-slug="pinkbook" data-src="assets/stories.jpg" data-alt="Pinkbook — Your stories">Your stories</button>
+              <button aria-pressed="false" data-screen="2" data-slug="pinkbook" data-src="assets/pinkbook-signup.jpg" data-alt="Pinkbook — Sign up">Sign up</button>
             </div>
             <div class="experiment">
               <div class="issue">
-                <div class="cover">
-                  <img loading="lazy" alt="Mountain landscape" src="assets/editorial/mountain.jpg" />
-                  <div>Pinkbook</div>
-                  <p>Walking</p>
+                <button class="cover" aria-expanded="false" aria-controls="excerpt">
+                  <img loading="lazy" alt="" src="assets/editorial/mountain.jpg" />
+                  <span class="masthead">Pinkbook</span>
+                  <span class="cover-title">Walking</span>
+                  <span class="cover-action">Read excerpt <span aria-hidden="true">↗</span></span>
+                </button>
+                <div class="excerpt" id="excerpt" hidden>
+                  <span class="byline"></span>
+                  <h4></h4>
+                  <p></p>
+                  <button>← Back to cover</button>
                 </div>
                 <div class="turn">
-                  <button aria-label="Previous story">←</button><span aria-live="polite">01 / 03</span
+                  <button aria-label="Previous story">←</button><span aria-live="polite" aria-atomic="true">01 / 03</span
                   ><button aria-label="Next story">→</button>
                 </div>
               </div>
@@ -446,9 +390,10 @@
           <p>
             One ellipse, drawn many times. Change the angle between each line and watch the shape unfold.
           </p>
-          <label>Rotation <input type="range" min="1" max="90" value="28" id="twist" /></label>
-          <label>Layers <input type="range" min="8" max="100" value="60" id="layers" /></label>
-          <button id="mix">Shuffle shape ↗</button><button id="save">Save SVG ↓</button>
+          <label for="twist">Rotation <input type="range" min="1" max="90" value="28" id="twist" /><output for="twist">5.6°</output></label>
+          <label for="layers">Layers <input type="range" min="8" max="100" value="60" id="layers" /><output for="layers">60</output></label>
+          <button id="mix">Shuffle shape</button><button id="save">Save SVG ↓</button>
+          <span class="sr-only" id="art-status" role="status"></span>
         </div>
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -459,7 +404,7 @@
         ></svg>
       </section>
       <section id="contact">
-        <p>Graduate frontend &amp; full-stack roles · New Zealand</p>
+        <p>Graduate frontend &amp; full-stack roles <span>New Zealand</span></p>
         <h2>Let’s <em>talk.</em></h2>
         <div>
           <a id="email" href="mailto:sunkarson@gmail.com">sunkarson@gmail.com</a>
@@ -485,6 +430,6 @@
       <a href="https://github.com/Karson421">GitHub profile ↗</a>
       <a href="https://github.com/Karson421/portfolio">Portfolio on GitHub ↗</a><a href="#top">Back to top ↑</a>
     </footer>
-    <script type="module" src="site.js?v=22"></script>
+    <script type="module" src="site.js?v=23"></script>
   </body>
 </html>

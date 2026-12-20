@@ -4,9 +4,9 @@
   <link rel="icon" type="image/png" href="../../assets/ks.png" />
   <link rel="icon" type="image/svg+xml" href="../../assets/ks.svg" />
   <title>ArcanaVerse · Karson Sun</title
-  ><link rel="stylesheet" href="../../style.css?v=15" /><link
+  ><link rel="stylesheet" href="../../style.css?v=16" /><link
     rel="stylesheet"
-    href="../../edition.css?v=9"
+    href="../../edition.css?v=13"
   />
   <body class="study arcana">
     <header class="docked">
@@ -22,12 +22,15 @@
           <p class="stack">React · ASP.NET Core · Server-sent events</p>
           <div class="study-actions">
             <a class="live-demo" href="https://arcanaverse-20-89-97-249.sslip.io/" target="_blank" rel="noopener noreferrer" aria-label="View demo — ArcanaVerse (opens in a new tab)">View demo <span aria-hidden="true">↗</span></a>
-            <button class="study-link" id="enlarge">Full preview <span>⤢</span></button
+            <button class="study-link" id="enlarge">Full preview</button
             ><a class="link" href="https://github.com/Karson421/arcanaverse"
               >GitHub <span>↗</span></a
             >
           </div>
-          <a class="read-on" href="#role">My contribution ↓</a>
+          <div class="study-jumps">
+            <a class="read-on" href="#role">My contribution ↓</a>
+            <a class="read-on" href="#walkthrough">Walkthrough ↓</a>
+          </div>
         </div>
         <article class="project" id="arcana">
           <div class="showcase">
@@ -105,7 +108,7 @@
         </div>
       </section>
 
-      <section class="walk">
+      <section class="walk" id="walkthrough">
         <details>
           <summary>A three-card reading <small>Watch walkthrough</small></summary>
           <p class="film-note">The question and the selected cards give the model context. The .NET API streams the answer over server-sent events so React can display the reading as it arrives.</p>
@@ -130,27 +133,6 @@
       </section>
       <footer><a href="../../#work">All work</a><a href="../pinkbook/">Next · Pinkbook ↗</a></footer>
     </main>
-    <dialog aria-label="Project screenshots">
-      <div class="panel">
-        <img alt="" />
-        <div>
-          <button id="prev" aria-label="Previous screenshot">←</button><span aria-live="polite"></span
-          ><button id="next" aria-label="Next screenshot">→</button
-          ><button aria-label="Close" id="close">×</button>
-        </div>
-      </div>
-    </dialog>
-
-    <script type="module" src="../../gallery.js?v=6"></script>
-    <script>
-      const nodes = document.querySelectorAll('[data-node]');
-      nodes.forEach(
-        (button, i) =>
-          (button.onclick = () => {
-            nodes.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
-            document.querySelectorAll('.explain p').forEach((p, j) => (p.hidden = i !== j));
-          }),
-      );
-    </script>
+    <script type="module" src="../../gallery.js?v=7"></script>
   </body>
 </html>

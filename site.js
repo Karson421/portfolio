@@ -1,3 +1,5 @@
+import { bindGallery, swipe } from './viewer.js?v=1';
+
 const $ = (selector) => document.querySelector(selector);
 $('#copy').hidden = false;
 let copyTimer;
@@ -6,7 +8,11 @@ $('#copy').onclick = async () => {
     await navigator.clipboard.writeText($('#email').textContent);
     $('#copy-status').textContent = 'Email copied';
   } catch {
-    $('#copy-status').textContent = 'Select the address to copy it.';
+    const selection = window.getSelection();
+    selection?.selectAllChildren($('#email'));
+    $('#copy-status').textContent = selection?.toString() === $('#email').textContent
+      ? 'Address selected. Choose Copy.'
+      : 'Select the address to copy it.';
   }
   clearTimeout(copyTimer);
   copyTimer = setTimeout(() => ($('#copy-status').textContent = ''), 2400);
@@ -59,6 +65,7 @@ for (const type of ['pointerenter', 'pointerleave']) {
 // A band of colour stays near eye level. The nearest grade takes the strongest tint.
 function paintSpectrum() {
   if (!bloomFrame) paintBloom();
+  if (window.still) return;
   const bounds = education.getBoundingClientRect();
   if (bounds.bottom < 0 || bounds.top > innerHeight) return;
   const focus = innerHeight * 0.46;
@@ -94,10 +101,9 @@ function sync() {
   measure();
   if (!loaded && !window.still && fine.matches) {
     loaded = true;
-    const script = document.createElement('script');
-    script.src = 'fluid.js?v=5';
-    script.type = 'module';
-    document.head.append(script);
+    const fallback = () => hero.classList.add('prism-fallback');
+    hero.querySelector('canvas').addEventListener('webglcontextlost', fallback, { once: true });
+    import('./fluid.js?v=6').catch(fallback);
   }
 }
 $('#motion').onclick = () => {
@@ -162,6 +168,7 @@ function renderScroll() {
   hero.style.setProperty('--ink', window.still ? 0 : 1 - ease(offset / (height * 0.52)));
   header.classList.toggle('docked', dock);
   paintScenes();
+  highlight();
 }
 function onScroll() {
   if (!scheduled) {
@@ -182,13 +189,14 @@ function highlight() {
         (s.id === 'contact' && scrollY + innerHeight >= document.documentElement.scrollHeight - 3),
     )
     .pop();
+  if (active === highlight.last) return;
+  highlight.last = active;
   links.forEach((link, i) => {
     if (sections[i] === active) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
 }
-addEventListener('scroll', highlight, { passive: true });
-highlight();
+
 document.fonts.ready.then(measure);
 reduced.onchange = fine.onchange = sync;
 sync();
@@ -205,7 +213,8 @@ function paintScenes() {
     const scene = scenes[i];
     const entry = 1 - ease((h - top) / (h * 0.52));
     const travel = 2 * ease((top + height * 0.5) / h) - 1;
-    scene.style.setProperty('--rise', -Math.min(32, h * 0.04) * entry + 'px');
+    const rise = scene.classList.contains('project') ? 12 : 32;
+    scene.style.setProperty('--rise', -Math.min(rise, h * 0.04) * entry + 'px');
     scene.style.setProperty('--depth', travel * Math.min(innerWidth * 0.025, 24) + 'px');
     scene.style.setProperty('--zoom', 1 - 0.065 * entry);
     if (scene.id === 'pinkbook') scene.style.setProperty('--turn', -4 + travel * 6 + 'deg');
@@ -369,43 +378,81 @@ function shuffle() {
 $('.again').onclick = shuffle;
 shuffle();
 
+// Excerpts from Pinkbook’s sample stories.
 const covers = [
-  ['mountain', 'Walking', 'Mountain landscape'],
-  ['paris1', 'A slower way to see a city', 'Paris'],
-  ['music1', 'Listening together', 'Music'],
+  {
+    src: 'mountain', title: 'Walking', by: 'Henry David Thoreau · 1862',
+    text: 'I wish to speak a word for Nature, for absolute Freedom and Wildness.',
+  },
+  {
+    src: 'paris1', title: 'A slower way to see a city', by: '@maralane',
+    text: 'Walking a city without a checklist changes what comes into focus. A shaded lane, a bakery opening for the day, or the quiet details of an old building can become the destination.',
+  },
+  {
+    src: 'music1', title: 'Listening together', by: '@sofiabell',
+    text: 'Music has a way of turning a room into a shared place. A song someone brings along can open a conversation about memory, culture, or the mood of a particular year.',
+  },
 ];
+const cover = $('.cover'), excerpt = $('#excerpt'), backToCover = $('.excerpt button');
 let page = 0;
+function revealPage(element, direction) {
+  if (window.still) return;
+  element.animate(
+    [
+      { transform: 'perspective(880px) rotateY(' + direction * 14 + 'deg)', opacity: 0.56 },
+      { transform: 'none', opacity: 1 },
+    ],
+    { duration: 380, easing: 'cubic-bezier(.18,.65,.2,1)' },
+  );
+}
+function readStory(open) {
+  cover.hidden = open;
+  excerpt.hidden = !open;
+  cover.setAttribute('aria-expanded', String(open));
+  (open ? backToCover : cover).focus({ preventScroll: true });
+  revealPage(open ? excerpt : cover, open ? -1 : 1);
+}
 function turn(delta) {
   page = (page + delta + covers.length) % covers.length;
-  const [src, text, alt] = covers[page];
-  const picture = $('.cover img');
-  picture.src = 'assets/editorial/' + src + '.jpg';
-  picture.alt = alt;
-  $('.cover p').textContent = text;
+  const { src, title, by, text } = covers[page];
+  $('.cover img').src = 'assets/editorial/' + src + '.jpg';
+  $('.cover-title').textContent = $('.excerpt h4').textContent = title;
+  $('.byline').textContent = by;
+  $('.excerpt p').textContent = text;
   $('.turn span').textContent = '0' + (page + 1) + ' / 03';
-  if (!window.still)
-    $('.cover').animate(
-      [
-        { transform: 'perspective(800px) rotateY(' + -delta * 25 + 'deg)', opacity: 0.58 },
-        { transform: 'none', opacity: 1 },
-      ],
-      { duration: 400, easing: 'ease-out' },
-    );
+  $('.turn span').setAttribute('aria-label', title + ', story ' + (page + 1) + ' of ' + covers.length);
+  if (delta) revealPage(cover.hidden ? excerpt : cover, -delta);
 }
-$('.turn button').onclick = () => turn(-1);
-$('.turn button:last-child').onclick = () => turn(1);
-let touchX;
-$('.cover').ontouchstart = (e) => (touchX = e.touches[0].clientX);
-$('.cover').ontouchend = (e) => {
-  const delta = e.changedTouches[0].clientX - touchX;
-  if (Math.abs(delta) > 55) turn(delta < 0 ? 1 : -1);
-};
+cover.onclick = () => readStory(true);
+backToCover.onclick = () => readStory(false);
+document.querySelectorAll('.turn button').forEach((button, index) => {
+  button.onclick = () => {
+    // WebKit does not normally give tapped buttons keyboard focus.
+    button.focus({ preventScroll: true });
+    turn(index ? 1 : -1);
+  };
+});
+$('.issue').addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !excerpt.hidden) readStory(false);
+  if (event.altKey || event.metaKey || event.ctrlKey) return;
+  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+    event.preventDefault();
+    turn(event.key === 'ArrowRight' ? 1 : -1);
+  }
+});
+swipe(cover, turn);
+swipe(excerpt, turn);
+turn(0);
 
 const art = $('#art'),
   twist = $('#twist'),
   layers = $('#layers');
 function redraw() {
   const n = Number(layers.value);
+  const angle = twist.valueAsNumber / 5;
+  $('output[for=twist]').value = angle + '°';
+  $('output[for=layers]').value = n;
+  twist.setAttribute('aria-valuetext', angle + ' degrees');
   let shapes = '';
   for (let i = 0; i < n; i++) {
     const t = i / n;
@@ -417,7 +464,7 @@ function redraw() {
       '" ry="' +
       (38 + 50 * t) +
       '" transform="rotate(' +
-      (i * twist.value) / 5 +
+      i * angle +
       ') translate(' +
       t * 83 +
       ' 0)"/>';
@@ -437,6 +484,7 @@ $('#save').onclick = () => {
   );
   link.download = 'karson-lines.svg';
   link.click();
+  $('#art-status').textContent = 'SVG download requested.';
   setTimeout(() => URL.revokeObjectURL(link.href), 3000);
 };
 redraw();
@@ -478,6 +526,8 @@ for (const project of document.querySelectorAll('#work .project')) {
     label = trigger.dataset.feature;
   const nav = project.querySelector('.peek');
   const link = project.querySelector('.details-link');
+  const name = project.querySelector('h3').textContent.trim();
+  trigger.setAttribute('aria-label', trigger.textContent + ' for ' + name);
   preview.id = project.id + '-interface';
   nav.id = project.id + '-screens';
   trigger.setAttribute('aria-controls', preview.id + ' ' + nav.id);
@@ -486,6 +536,7 @@ for (const project of document.querySelectorAll('#work .project')) {
     preview.hidden = nav.hidden = active;
     trigger.setAttribute('aria-expanded', String(!active));
     trigger.textContent = active ? 'Show interface' : label;
+    trigger.setAttribute('aria-label', trigger.textContent + ' for ' + name);
     if (!window.still)
       (active ? demo : preview).animate(
         [
@@ -495,16 +546,32 @@ for (const project of document.querySelectorAll('#work .project')) {
         { duration: 300 },
       );
   }
-  trigger.onclick = () => showDemo(demo.hidden);
+  trigger.onclick = () => {
+    showDemo(demo.hidden);
+    const active = demo.hidden ? preview : demo;
+    if (active.getBoundingClientRect().top > innerHeight * 0.7) {
+      trigger.scrollIntoView({ block: 'start' });
+    }
+  };
   const buttons = [...nav.querySelectorAll('button')];
-  buttons.forEach(
-    (btn) =>
-      (btn.onclick = () => {
-        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        preview.querySelector('img').src = btn.dataset.src;
-        preview.querySelector('img').alt = btn.dataset.alt;
-        preview.href = link.href = 'work/' + btn.dataset.slug + '/?screen=' + btn.dataset.screen;
-        if (!window.still) preview.animate([{ opacity: 0.55 }, { opacity: 1 }], { duration: 200 });
-      }),
-  );
+  const image = preview.querySelector('img');
+  bindGallery({
+    name,
+    surface: preview,
+    activeLink: () => preview,
+    items: buttons.map((button) => ({
+      title: button.textContent.trim(),
+      src: button.dataset.src,
+      alt: button.dataset.alt,
+    })),
+    buttons,
+    initial: buttons.findIndex((button) => button.getAttribute('aria-pressed') === 'true'),
+    render(index) {
+      const { src, alt, slug, screen } = buttons[index].dataset;
+      image.src = src;
+      image.alt = alt;
+      preview.href = link.href = 'work/' + slug + '/?screen=' + screen;
+      if (!window.still) preview.animate([{ opacity: 0.55 }, { opacity: 1 }], { duration: 200 });
+    },
+  });
 }

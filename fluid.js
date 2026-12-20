@@ -74,6 +74,7 @@ function getWebGLContext (canvas) {
     if (!isWebGL2)
         gl = canvas.getContext('webgl', params) || canvas.getContext('experimental-webgl', params);
 
+    if (!gl) throw new Error('WebGL unavailable');
     let halfFloat;
     let supportLinearFiltering;
     if (isWebGL2) {
@@ -1292,7 +1293,7 @@ function tick(now){
 }
 document.querySelector('.stage').addEventListener('pointermove',e=>{
   if(motion.matches||window.still||scrollY>canvas.clientHeight*.52||e.pointerType==='touch')return;
-  const x=e.clientX,y=e.clientY;
+  const x=e.clientX,y=e.clientY-canvas.getBoundingClientRect().top;
   const dx=previous?x-previous.x:2,dy=previous?y-previous.y:1;
   previous={x,y};
 
@@ -1304,6 +1305,6 @@ document.querySelector('.stage').addEventListener('pointerleave',()=>previous=nu
 document.querySelector('.hero').addEventListener('pointerdown',e=>{
   if(motion.matches||window.still||scrollY>canvas.clientHeight*.52||e.target.closest('a,button'))return;
   const angle=Math.random()*Math.PI*2;
-  pending={x:e.clientX,y:e.clientY,dx:46*Math.cos(angle),dy:46*Math.sin(angle)};
+  pending={x:e.clientX,y:e.clientY-canvas.getBoundingClientRect().top,dx:46*Math.cos(angle),dy:46*Math.sin(angle)};
   if(!frame)frame=requestAnimationFrame(tick);
 });
