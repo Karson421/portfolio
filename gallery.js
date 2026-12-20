@@ -1,9 +1,18 @@
 import { bindGallery } from './viewer.js?v=2';
 
 const $ = (selector) => document.querySelector(selector);
-try {
-  if (localStorage.getItem('prism-motion') === 'off') document.body.classList.add('still');
-} catch {}
+{
+  // Mirror the homepage Motion toggle: stored choice wins, otherwise mouse devices animate.
+  let saved = null;
+  try {
+    saved = localStorage.getItem('prism-motion');
+  } catch {}
+  const still =
+    saved === 'off' ||
+    (saved !== 'on' && !matchMedia('(pointer:fine)').matches) ||
+    matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) document.body.classList.add('still');
+}
 
 const project = $('.opening .project');
 const shots = [...project.querySelectorAll('.shot')];
@@ -18,6 +27,12 @@ function showShot(index) {
   $('.showcase .caption').textContent = shots[index].dataset.caption;
 }
 showShot(initial);
+// The first visible screenshot is the likely LCP image; let the hidden ones stay lazy.
+{
+  const hero = shots[initial].querySelector('img');
+  hero.loading = 'eager';
+  hero.fetchPriority = 'high';
+}
 buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === initial)));
 bindGallery({
   name: $('h1').textContent.trim(),

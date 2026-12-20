@@ -38,7 +38,20 @@ $('#copy').onclick = async () => {
       if (opening) sheet.querySelector('a')?.focus({ preventScroll: true });
     };
     sheet.addEventListener('click', (event) => {
-      if (event.target.closest('a')) closeMenu(false);
+      const link = event.target.closest('a');
+      if (!link) return;
+      closeMenu(false);
+      // Move keyboard focus to the section the menu just jumped to.
+      const target = link.hash && $(link.hash);
+      if (target) {
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      }
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (sheet.hidden) return;
+      if (sheet.contains(event.target) || toggle.contains(event.target)) return;
+      closeMenu(false);
     });
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') closeMenu(true);
@@ -116,18 +129,23 @@ grades.addEventListener('toggle', onScroll);
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const fine = matchMedia('(pointer:fine)');
-let preference = false;
+// null = device default (motion on for a mouse, static for touch), 'on' / 'off' = explicit choice.
+let preference = null;
 try {
-  preference = localStorage.getItem('prism-motion') === 'off';
+  const saved = localStorage.getItem('prism-motion');
+  if (saved === 'on' || saved === 'off') preference = saved;
 } catch {}
 let loaded = false;
 function sync() {
-  window.still = reduced.matches || preference || !fine.matches;
-  $('#motion').hidden = reduced.matches;
-  $('#motion').innerHTML = '<b></b> Motion ' + (window.still ? 'off' : 'on');
-  $('#motion').setAttribute('aria-pressed', String(!window.still));
+  window.still =
+    reduced.matches || preference === 'off' || (!fine.matches && preference !== 'on');
+  const toggle = $('#motion');
+  toggle.hidden = reduced.matches;
+  toggle.innerHTML = '<b></b> Motion ' + (window.still ? 'off' : 'on');
+  toggle.setAttribute('aria-pressed', String(!window.still));
   document.body.classList.toggle('still', window.still);
   // Without WebGL motion (reduced motion, stored preference, touch) keep the static wash.
+  // A touch visitor who turns Motion on gets the drifting prism wash instead of the canvas.
   hero.classList.toggle('prism-fallback', window.still);
   measure();
   if (!loaded && !window.still && fine.matches) {
@@ -138,9 +156,9 @@ function sync() {
   }
 }
 $('#motion').onclick = () => {
-  preference = !preference;
+  preference = window.still ? 'on' : 'off';
   try {
-    localStorage.setItem('prism-motion', preference ? 'off' : 'on');
+    localStorage.setItem('prism-motion', preference);
   } catch {}
   sync();
 };
@@ -206,20 +224,33 @@ function onScroll() {
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', measure);
 addEventListener('pageshow', measure);
-const links = [...document.querySelectorAll('nav a[href^="#"]')];
+const links = [
+  ...document.querySelectorAll('header nav a[href^="#"], .mobile-menu a[href^="#"], .index a[href^="#"]'),
+].filter((link) => $(link.hash));
 const sections = links.map((link) => $(link.hash));
+const topSections = [...new Set(sections.filter((s) => !s.classList.contains('project')))];
+const projectSections = [...new Set(sections.filter((s) => s.classList.contains('project')))];
+// The section or project crossing the reading line is the current one. Nothing is
+// highlighted while the hero fills the screen, and scrolled-past projects stay quiet.
+function atLine(list) {
+  const line = innerHeight * 0.43;
+  const hits = list.filter((s) => {
+    const r = s.getBoundingClientRect();
+    return r.top <= line && r.bottom > line;
+  });
+  return hits.pop() || null;
+}
 function highlight() {
-  const active = sections
-    .filter(
-      (s) =>
-        s.getBoundingClientRect().top <= innerHeight * 0.43 ||
-        (s.id === 'contact' && scrollY + innerHeight >= document.documentElement.scrollHeight - 3),
-    )
-    .pop();
-  if (active === highlight.last) return;
-  highlight.last = active;
+  let active = atLine(topSections);
+  if (!active && scrollY + innerHeight >= document.documentElement.scrollHeight - 3)
+    active = topSections[topSections.length - 1] || null;
+  const activeProject = atLine(projectSections);
+  const key = (active ? active.id : '') + '|' + (activeProject ? activeProject.id : '');
+  if (key === highlight.last) return;
+  highlight.last = key;
+  // Header nav, mobile menu and project index share sections, so mark every matching link.
   links.forEach((link, i) => {
-    if (sections[i] === active) link.setAttribute('aria-current', 'location');
+    if (sections[i] === active || sections[i] === activeProject) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
 }
@@ -421,7 +452,18 @@ const covers = [
   },
 ];
 const cover = $('.cover'), excerpt = $('#excerpt'), backToCover = $('.excerpt button');
+const coverImg = $('.cover img');
+const coverSources = (name) =>
+  [480, 800].map((w) => 'assets/editorial/' + name + '-' + w + '.webp ' + w + 'w').join(', ');
 let page = 0;
+function warmCovers() {
+  covers.forEach(({ src }) => {
+    const spare = new Image();
+    spare.srcset = coverSources(src);
+    spare.sizes = '(max-width: 650px) 90vw, 405px';
+    spare.src = 'assets/editorial/' + src + '.jpg';
+  });
+}
 function revealPage(element, direction) {
   if (window.still) return;
   element.animate(
@@ -442,7 +484,8 @@ function readStory(open) {
 function turn(delta) {
   page = (page + delta + covers.length) % covers.length;
   const { src, title, by, text } = covers[page];
-  $('.cover img').src = 'assets/editorial/' + src + '.jpg';
+  coverImg.srcset = coverSources(src);
+  coverImg.src = 'assets/editorial/' + src + '.jpg';
   $('.cover-title').textContent = $('.excerpt h4').textContent = title;
   $('.byline').textContent = by;
   $('.excerpt p').textContent = text;
@@ -460,16 +503,21 @@ document.querySelectorAll('.turn button').forEach((button, index) => {
   };
 });
 $('.issue').addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !excerpt.hidden) readStory(false);
   if (event.altKey || event.metaKey || event.ctrlKey) return;
   if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
     event.preventDefault();
     turn(event.key === 'ArrowRight' ? 1 : -1);
   }
 });
+// Escape closes the excerpt wherever focus sits on the page.
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !excerpt.hidden) readStory(false);
+});
 swipe(cover, turn);
 swipe(excerpt, turn);
 turn(0);
+if ('requestIdleCallback' in window) requestIdleCallback(warmCovers, { timeout: 2500 });
+else addEventListener('load', warmCovers, { once: true });
 
 const art = $('#art'),
   twist = $('#twist'),
@@ -480,6 +528,7 @@ function redraw() {
   $('output[for=twist]').value = angle + '°';
   $('output[for=layers]').value = n;
   twist.setAttribute('aria-valuetext', angle + ' degrees');
+  layers.setAttribute('aria-valuetext', n + ' lines');
   let shapes = '';
   for (let i = 0; i < n; i++) {
     const t = i / n;
@@ -555,13 +604,14 @@ for (const project of document.querySelectorAll('#work .project')) {
   const link = project.querySelector('.details-link');
   const name = project.querySelector('h3').textContent.trim();
   trigger.setAttribute('aria-label', trigger.textContent + ' for ' + name);
+  trigger.setAttribute('aria-expanded', String(!demo.hidden));
   preview.id = project.id + '-interface';
   nav.id = project.id + '-screens';
   trigger.setAttribute('aria-controls', preview.id + ' ' + nav.id);
   function showDemo(active) {
     demo.hidden = !active;
     preview.hidden = nav.hidden = active;
-    trigger.setAttribute('aria-expanded', String(!active));
+    trigger.setAttribute('aria-expanded', String(active));
     trigger.textContent = active ? 'Show interface' : label;
     trigger.setAttribute('aria-label', trigger.textContent + ' for ' + name);
     if (!window.still)
@@ -589,12 +639,14 @@ for (const project of document.querySelectorAll('#work .project')) {
     items: buttons.map((button) => ({
       title: button.textContent.trim(),
       src: button.dataset.src,
+      srcset: button.dataset.srcset,
       alt: button.dataset.alt,
     })),
     buttons,
     initial: buttons.findIndex((button) => button.getAttribute('aria-pressed') === 'true'),
     render(index) {
-      const { src, alt, slug, screen } = buttons[index].dataset;
+      const { src, srcset, alt, slug, screen } = buttons[index].dataset;
+      image.srcset = srcset || '';
       image.src = src;
       image.alt = alt;
       preview.href = link.href = 'work/' + slug + '/?screen=' + screen;

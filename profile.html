@@ -130,6 +130,9 @@
         a {
           text-decoration: none;
         }
+        .contacts a {
+          min-height: 0;
+        }
         h3 a {
           text-decoration: underline;
         }
@@ -149,6 +152,7 @@
       .other{font-size:.93em}
       .other h3{font-size:1.06em}
       @media print {body{line-height:1.20}h2{margin:.8em 0 .32em} .other{font-size:9.4pt} .other .note{font-size:9pt} }
+      nav a, .contacts a {display:inline-flex;align-items:center;min-height:44px}
       @media screen and (max-width:580px) {
         header p {text-wrap:balance}
         nav {margin-bottom:24px}

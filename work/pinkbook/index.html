@@ -13,8 +13,8 @@
     <link rel="icon" type="image/png" href="../../assets/ks.png" />
     <link rel="icon" type="image/svg+xml" href="../../assets/ks.svg" />
     <title>Pinkbook · Karson Sun</title>
-    <link rel="stylesheet" href="../../style.css?v=18" />
-    <link rel="stylesheet" href="../../edition.css?v=15" />
+    <link rel="stylesheet" href="../../style.css?v=19" />
+    <link rel="stylesheet" href="../../edition.css?v=16" />
   </head>
   <body class="study pinkbook">
     <header class="docked">
@@ -39,6 +39,8 @@
           </div>
           <div class="study-jumps">
             <a class="read-on" href="#role">My contribution ↓</a>
+            <a class="read-on" href="#flow">How it works ↓</a>
+            <a class="read-on" href="#engineering">Engineering notes ↓</a>
             <a class="read-on" href="#walkthrough">Walkthrough ↓</a>
           </div>
         </div>
@@ -50,7 +52,7 @@
                 href="../../assets/pinkbook.jpg"
                 data-caption="A featured story leads into the community feed."
                 aria-label="Enlarge Pinkbook Explore"
-                ><img loading="lazy" src="../../assets/pinkbook.jpg" alt="Pinkbook — Explore"
+                ><img loading="lazy" decoding="async" src="../../assets/pinkbook.jpg" srcset="../../assets/pinkbook-480.webp 480w, ../../assets/pinkbook-800.webp 800w, ../../assets/pinkbook-1200.webp 1200w" sizes="(max-width: 980px) 94vw, 900px" alt="Pinkbook — Explore"
               /></a>
               <a
                 class="shot"
@@ -58,10 +60,10 @@
                 data-caption="Search, sort and manage posts in the writer’s own journal."
                 aria-label="Enlarge Pinkbook Your stories"
                 hidden
-                ><img loading="lazy" src="../../assets/stories.jpg" alt="Pinkbook — Your stories"
+                ><img loading="lazy" decoding="async" src="../../assets/stories.jpg" srcset="../../assets/stories-480.webp 480w, ../../assets/stories-800.webp 800w, ../../assets/stories-1200.webp 1200w" sizes="(max-width: 980px) 94vw, 900px" alt="Pinkbook — Your stories"
               /></a>
               <a class="shot" href="../../assets/pinkbook-signup.jpg" data-caption="Choose a portrait and a username. A short bio and birthday are optional." aria-label="Enlarge Sign up screen" hidden>
-                <img loading="lazy" src="../../assets/pinkbook-signup.jpg" alt="Choose a portrait and a username. A short bio and birthday are optional." />
+                <img loading="lazy" decoding="async" src="../../assets/pinkbook-signup.jpg" srcset="../../assets/pinkbook-signup-480.webp 480w, ../../assets/pinkbook-signup-800.webp 800w, ../../assets/pinkbook-signup-1200.webp 1200w" sizes="(max-width: 980px) 94vw, 900px" alt="Choose a portrait and a username. A short bio and birthday are optional." />
               </a>
               <span class="expand" aria-hidden="true">＋</span>
             </div>
@@ -82,7 +84,7 @@
           <small>University team project · Portfolio edition</small>
         </div>
       </section>
-      <section class="chapter flow">
+      <section class="chapter flow" id="flow">
         <h2>From sign-up to profile</h2>
         <div class="nodes" role="group" aria-label="Explore the four steps">
           <button type="button" aria-pressed="true" data-node="0"><small>01</small>Choose</button>
@@ -97,7 +99,7 @@
           <p hidden>When the writer submits the form, the Node.js API handles the chosen avatar. The response includes the new account details without returning the password.</p>
         </div>
       </section>
-      <section class="chapter engineering">
+      <section class="chapter engineering" id="engineering">
         <h2>Photo previews</h2>
         <div>
           <p>A writer might try several photos before choosing one. Uploading every selection would send files the writer never intended to save.</p>
@@ -138,6 +140,6 @@
       </section>
       </main>
     <footer><a href="../../#work">All work</a><a href="../tavola/">Next · Tavöla ↗</a></footer>
-    <script type="module" src="../../gallery.js?v=8"></script>
+    <script type="module" src="../../gallery.js?v=9"></script>
   </body>
 </html>

@@ -37,7 +37,10 @@ function createViewer() {
       <button id="zoom" aria-pressed="false">Zoom in</button>
       <button id="close" aria-label="Close preview" autofocus>×</button>
     </div>
-    <div class="viewport"><img alt="" draggable="false"></div>
+    <div class="viewport">
+      <img alt="" draggable="false">
+      <p class="viewer-fallback" role="status" hidden>This preview could not load. <a target="_blank" rel="noopener">Open the image in a new tab ↗</a></p>
+    </div>
     <div class="viewer-nav">
       <button id="prev" aria-label="Previous screenshot">←</button>
       <span aria-live="polite" aria-atomic="true"></span>
@@ -46,6 +49,7 @@ function createViewer() {
   document.body.append(dialog);
   const find = (selector) => dialog.querySelector(selector);
   const stage = find('.viewport'), image = find('img'), zoom = find('#zoom');
+  const fallback = find('.viewer-fallback');
   let gallery, drag;
   function magnify(on, event) {
     drag = null;
@@ -63,20 +67,38 @@ function createViewer() {
       stage.scrollTo(0, 0);
     }
   }
+  function ready() {
+    stage.classList.remove('failed');
+    fallback.hidden = true;
+    zoom.disabled = false;
+  }
+  function failed() {
+    if (!dialog.open) return;
+    magnify(false);
+    zoom.disabled = true;
+    stage.classList.add('failed');
+    fallback.hidden = false;
+    fallback.querySelector('a').href = image.currentSrc || image.src;
+  }
   function show() {
     const item = gallery.items[gallery.current];
     magnify(false);
     zoom.disabled = true;
+    stage.classList.remove('failed');
+    fallback.hidden = true;
+    dialog.setAttribute('aria-label', gallery.name + ' screenshots');
     find('strong').textContent = gallery.name;
     find('span').textContent = item.title + ' · ' + (gallery.current + 1) + ' / ' + gallery.items.length;
     image.alt = item.alt;
     image.src = item.src;
+    if (image.complete && image.naturalWidth) ready();
   }
   function move(delta) {
     gallery.move(delta);
     show();
   }
-  image.onload = () => { zoom.disabled = false; };
+  image.onload = ready;
+  image.onerror = failed;
   zoom.onclick = () => magnify(!stage.classList.contains('magnified'));
   // Native overflow handles touch panning. A mouse can also grab the enlarged image.
   image.onpointerdown = (e) => {
@@ -118,7 +140,15 @@ function createViewer() {
   });
   return (source, restoreFocus) => {
     gallery = source;
-    dialog.onclose = () => restoreFocus().focus({ preventScroll: true });
+    dialog.onclose = () => {
+      document.documentElement.classList.remove('viewer-open');
+      document.documentElement.style.removeProperty('--scrollbar-comp');
+      restoreFocus().focus({ preventScroll: true });
+    };
+    // Keep the page still when the scrollbar disappears behind the dialog.
+    const gutter = innerWidth - document.documentElement.clientWidth;
+    if (gutter > 0) document.documentElement.style.setProperty('--scrollbar-comp', gutter + 'px');
+    document.documentElement.classList.add('viewer-open');
     show();
     dialog.showModal();
   };

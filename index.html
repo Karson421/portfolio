@@ -18,10 +18,11 @@
     <link rel="icon" type="image/png" href="assets/ks.png" />
     <link rel="icon" type="image/svg+xml" href="assets/ks.svg" />
     <title>Karson Sun · Selected Work</title>
-    <link rel="stylesheet" href="style.css?v=18" />
-    <link rel="stylesheet" href="edition.css?v=15" />
+    <link rel="stylesheet" href="style.css?v=19" />
+    <link rel="stylesheet" href="edition.css?v=16" />
   </head>
   <body id="top">
+    <a class="skip" href="#work">Skip to selected work</a>
     <header>
       <a class="mark" href="#top" aria-label="Karson Sun home">Karson Sun.</a>
       <nav>
@@ -76,34 +77,43 @@
             </div>
           </div>
           <div class="scene">
-            <button class="try" aria-expanded="false" data-feature="Show fridge">Show interface</button>
+            <button class="try" aria-expanded="true" data-feature="Show fridge">Show interface</button>
             <a class="preview" hidden href="work/tavola/" aria-label="Enlarge Tavöla interface" aria-haspopup="dialog"
               ><img
                 src="assets/tavola.jpg?v=2"
+                srcset="assets/tavola-480.webp 480w, assets/tavola-800.webp 800w, assets/tavola-1200.webp 1200w"
+                sizes="(max-width: 980px) 94vw, (max-width: 1500px) 52vw, 850px"
                 alt="Tavöla recipe library and fridge photo upload"
                 loading="lazy"
+                decoding="async"
                 width="1280"
                 height="800"
               /><span aria-hidden="true">＋</span></a
             >
             <div class="peek" hidden role="group" aria-label="Preview screens">
-              <button aria-pressed="true" data-screen="0" data-slug="tavola" data-src="assets/tavola.jpg?v=2" data-alt="Tavöla — Discover">Discover</button>
-              <button aria-pressed="false" data-screen="1" data-slug="tavola" data-src="assets/fridge.jpg" data-alt="Tavöla — Photo">Photo</button>
-              <button aria-pressed="false" data-screen="2" data-slug="tavola" data-src="assets/plan.jpg?v=2" data-alt="Tavöla — Plan">Plan</button>
-              <button aria-pressed="false" data-screen="3" data-slug="tavola" data-src="assets/larder-mobile.jpg" data-alt="Tavöla — Mobile">Mobile</button>
-              <button aria-pressed="false" data-screen="4" data-slug="tavola" data-src="assets/tavola-cook.jpg" data-alt="Tavöla — Cook">Cook</button>
+              <button aria-pressed="true" data-screen="0" data-slug="tavola" data-src="assets/tavola.jpg?v=2" data-srcset="assets/tavola-480.webp 480w, assets/tavola-800.webp 800w, assets/tavola-1200.webp 1200w" data-alt="Tavöla — Discover">Discover</button>
+              <button aria-pressed="false" data-screen="1" data-slug="tavola" data-src="assets/fridge.jpg" data-srcset="assets/fridge-480.webp 480w, assets/fridge-800.webp 800w, assets/fridge-1200.webp 1200w" data-alt="Tavöla — Photo">Photo</button>
+              <button aria-pressed="false" data-screen="2" data-slug="tavola" data-src="assets/plan.jpg?v=2" data-srcset="assets/plan-480.webp 480w, assets/plan-800.webp 800w, assets/plan-1200.webp 1200w" data-alt="Tavöla — Plan">Plan</button>
+              <button aria-pressed="false" data-screen="3" data-slug="tavola" data-src="assets/larder-mobile.jpg" data-srcset="assets/larder-mobile.webp 390w" data-alt="Tavöla — Mobile">Mobile</button>
+              <button aria-pressed="false" data-screen="4" data-slug="tavola" data-src="assets/tavola-cook.jpg" data-srcset="assets/tavola-cook-480.webp 480w, assets/tavola-cook-800.webp 800w, assets/tavola-cook-1200.webp 1200w" data-alt="Tavöla — Cook">Cook</button>
             </div>
             <div class="experiment">
               <div class="dish">
                 <img
                   src="assets/editorial/dinner.webp"
+                  srcset="assets/editorial/dinner-480.webp 480w, assets/editorial/dinner-800.webp 800w"
+                  sizes="(max-width: 980px) 94vw, 565px"
                   loading="lazy"
+                  decoding="async"
                   alt="Spinach, feta and tomato egg skillet"
                 />
                 <div class="before">
                   <img
                     src="assets/editorial/fridge.jpg"
+                    srcset="assets/editorial/fridge-480.webp 480w, assets/editorial/fridge-800.webp 800w"
+                    sizes="(max-width: 980px) 94vw, 565px"
                     loading="lazy"
+                    decoding="async"
                     alt="Eggs, tomatoes, spinach and feta in the fridge"
                   />
                 </div>
@@ -142,7 +152,13 @@
             </div>
           </div>
           <a class="listthumb" href="work/tavola/"
-            ><img loading="lazy" src="assets/tavola.jpg?v=2" alt="Tavöla project page"
+            ><img
+              loading="lazy"
+              decoding="async"
+              src="assets/tavola.jpg?v=2"
+              srcset="assets/tavola-480.webp 480w, assets/tavola-800.webp 800w, assets/tavola-1200.webp 1200w"
+              sizes="(max-width: 980px) 32vw, 26vw"
+              alt="Tavöla project page"
           /></a>
           <div class="case"><a class="index-demo" href="https://tavola-20-89-97-249.sslip.io/" target="_blank" rel="noopener noreferrer" aria-label="View demo — Tavöla (opens in a new tab)">View demo <span aria-hidden="true">↗</span></a><a href="work/tavola/">Project details ↗</a></div>
         </article>
@@ -159,20 +175,23 @@
             </div>
           </div>
           <div class="scene">
-            <button class="try" aria-expanded="false" data-feature="Show cards">Show interface</button>
+            <button class="try" aria-expanded="true" data-feature="Show cards">Show interface</button>
             <a class="preview" hidden href="work/arcanaverse/" aria-label="Enlarge ArcanaVerse interface" aria-haspopup="dialog"
               ><img
                 src="assets/reading.jpg"
+                srcset="assets/reading-480.webp 480w, assets/reading-800.webp 800w, assets/reading-1200.webp 1200w"
+                sizes="(max-width: 980px) 94vw, (max-width: 1500px) 52vw, 850px"
                 alt="Personalised interpretation of a three-card spread"
                 loading="lazy"
+                decoding="async"
                 width="1280"
                 height="800"
               /><span aria-hidden="true">＋</span></a
             >
             <div class="peek" hidden role="group" aria-label="Preview screens">
-              <button aria-pressed="false" data-screen="0" data-slug="arcanaverse" data-src="assets/question.jpg" data-alt="ArcanaVerse — Question">Question</button>
-              <button aria-pressed="false" data-screen="1" data-slug="arcanaverse" data-src="assets/draw.jpg" data-alt="ArcanaVerse — Draw">Draw</button>
-              <button aria-pressed="true" data-screen="2" data-slug="arcanaverse" data-src="assets/reading.jpg" data-alt="ArcanaVerse — Reading">Reading</button>
+              <button aria-pressed="false" data-screen="0" data-slug="arcanaverse" data-src="assets/question.jpg" data-srcset="assets/question-480.webp 480w, assets/question-800.webp 800w, assets/question-1200.webp 1200w" data-alt="ArcanaVerse — Question">Question</button>
+              <button aria-pressed="false" data-screen="1" data-slug="arcanaverse" data-src="assets/draw.jpg" data-srcset="assets/draw-480.webp 480w, assets/draw-800.webp 800w, assets/draw-1200.webp 1200w" data-alt="ArcanaVerse — Draw">Draw</button>
+              <button aria-pressed="true" data-screen="2" data-slug="arcanaverse" data-src="assets/reading.jpg" data-srcset="assets/reading-480.webp 480w, assets/reading-800.webp 800w, assets/reading-1200.webp 1200w" data-alt="ArcanaVerse — Reading">Reading</button>
             </div>
             <div class="experiment">
               <div class="oracle">
@@ -195,7 +214,13 @@
             </div>
           </div>
           <a class="listthumb" href="work/arcanaverse/"
-            ><img loading="lazy" src="assets/reading.jpg" alt="ArcanaVerse project page"
+            ><img
+              loading="lazy"
+              decoding="async"
+              src="assets/reading.jpg"
+              srcset="assets/reading-480.webp 480w, assets/reading-800.webp 800w, assets/reading-1200.webp 1200w"
+              sizes="(max-width: 980px) 32vw, 26vw"
+              alt="ArcanaVerse project page"
           /></a>
           <div class="case"><a class="index-demo" href="https://arcanaverse-20-89-97-249.sslip.io/" target="_blank" rel="noopener noreferrer" aria-label="View demo — ArcanaVerse (opens in a new tab)">View demo <span aria-hidden="true">↗</span></a><a href="work/arcanaverse/">Project details ↗</a></div>
         </article>
@@ -212,25 +237,35 @@
             </div>
           </div>
           <div class="scene">
-            <button class="try" aria-expanded="false" data-feature="Show covers">Show interface</button>
+            <button class="try" aria-expanded="true" data-feature="Show covers">Show interface</button>
             <a class="preview" hidden href="work/pinkbook/" aria-label="Enlarge Pinkbook interface" aria-haspopup="dialog"
               ><img
                 src="assets/stories.jpg"
+                srcset="assets/stories-480.webp 480w, assets/stories-800.webp 800w, assets/stories-1200.webp 1200w"
+                sizes="(max-width: 980px) 94vw, (max-width: 1500px) 52vw, 850px"
                 alt="Pinkbook writer’s journal and story search"
                 loading="lazy"
+                decoding="async"
                 width="1280"
                 height="800"
               /><span aria-hidden="true">＋</span></a
             >
             <div class="peek" hidden role="group" aria-label="Preview screens">
-              <button aria-pressed="false" data-screen="0" data-slug="pinkbook" data-src="assets/pinkbook.jpg" data-alt="Pinkbook — Explore">Explore</button>
-              <button aria-pressed="true" data-screen="1" data-slug="pinkbook" data-src="assets/stories.jpg" data-alt="Pinkbook — Your stories">Your stories</button>
-              <button aria-pressed="false" data-screen="2" data-slug="pinkbook" data-src="assets/pinkbook-signup.jpg" data-alt="Pinkbook — Sign up">Sign up</button>
+              <button aria-pressed="false" data-screen="0" data-slug="pinkbook" data-src="assets/pinkbook.jpg" data-srcset="assets/pinkbook-480.webp 480w, assets/pinkbook-800.webp 800w, assets/pinkbook-1200.webp 1200w" data-alt="Pinkbook — Explore">Explore</button>
+              <button aria-pressed="true" data-screen="1" data-slug="pinkbook" data-src="assets/stories.jpg" data-srcset="assets/stories-480.webp 480w, assets/stories-800.webp 800w, assets/stories-1200.webp 1200w" data-alt="Pinkbook — Your stories">Your stories</button>
+              <button aria-pressed="false" data-screen="2" data-slug="pinkbook" data-src="assets/pinkbook-signup.jpg" data-srcset="assets/pinkbook-signup-480.webp 480w, assets/pinkbook-signup-800.webp 800w, assets/pinkbook-signup-1200.webp 1200w" data-alt="Pinkbook — Sign up">Sign up</button>
             </div>
             <div class="experiment">
               <div class="issue">
                 <button class="cover" aria-expanded="false" aria-controls="excerpt">
-                  <img loading="lazy" alt="" src="assets/editorial/mountain.jpg" />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    alt=""
+                    src="assets/editorial/mountain.jpg"
+                    srcset="assets/editorial/mountain-480.webp 480w, assets/editorial/mountain-800.webp 800w"
+                    sizes="(max-width: 650px) 90vw, 405px"
+                  />
                   <span class="masthead">Pinkbook</span>
                   <span class="cover-title">Walking</span>
                   <span class="cover-action">Read excerpt <span aria-hidden="true">↗</span></span>
@@ -249,7 +284,13 @@
             </div>
           </div>
           <a class="listthumb" href="work/pinkbook/"
-            ><img loading="lazy" src="assets/stories.jpg" alt="Pinkbook project page"
+            ><img
+              loading="lazy"
+              decoding="async"
+              src="assets/stories.jpg"
+              srcset="assets/stories-480.webp 480w, assets/stories-800.webp 800w, assets/stories-1200.webp 1200w"
+              sizes="(max-width: 980px) 32vw, 26vw"
+              alt="Pinkbook project page"
           /></a>
           <div class="case"><a class="index-demo" href="https://pinkbook-20-89-97-249.sslip.io/" target="_blank" rel="noopener noreferrer" aria-label="View demo — Pinkbook (opens in a new tab)">View demo <span aria-hidden="true">↗</span></a><a href="work/pinkbook/">Project details ↗</a></div>
         </article>
@@ -262,6 +303,8 @@
           <figure class="photo">
             <img
               src="assets/karson.webp" loading="lazy" decoding="async" fetchpriority="low"
+              srcset="assets/karson-480.webp 480w, assets/karson-800.webp 800w"
+              sizes="(max-width: 760px) 43vw, 420px"
               width="1448"
               height="2172"
               alt="Karson Sun in afternoon sunlight"
@@ -416,7 +459,7 @@
         <h2>Let’s <em>talk.</em></h2>
         <div>
           <a id="email" href="mailto:sunkarson@gmail.com">sunkarson@gmail.com</a>
-          <button hidden id="copy" aria-label="Copy email address">
+          <button hidden id="copy" type="button" aria-label="Copy email address">
             <svg
               width="19"
               height="19"
@@ -438,6 +481,6 @@
       <a href="https://github.com/Karson421">GitHub profile ↗</a>
       <a href="https://github.com/Karson421/portfolio">Portfolio on GitHub ↗</a><a href="#top">Back to top ↑</a>
     </footer>
-    <script type="module" src="site.js?v=25"></script>
+    <script type="module" src="site.js?v=26"></script>
   </body>
 </html>

@@ -13,8 +13,8 @@
     <link rel="icon" type="image/png" href="../../assets/ks.png" />
     <link rel="icon" type="image/svg+xml" href="../../assets/ks.svg" />
     <title>Tavöla · Karson Sun</title>
-    <link rel="stylesheet" href="../../style.css?v=18" />
-    <link rel="stylesheet" href="../../edition.css?v=15" />
+    <link rel="stylesheet" href="../../style.css?v=19" />
+    <link rel="stylesheet" href="../../edition.css?v=16" />
   </head>
   <body class="study tavola">
     <header class="docked">
@@ -37,6 +37,8 @@
           </div>
           <div class="study-jumps">
             <a class="read-on" href="#role">My contribution ↓</a>
+            <a class="read-on" href="#flow">How it works ↓</a>
+            <a class="read-on" href="#engineering">Engineering notes ↓</a>
             <a class="read-on" href="#walkthrough">Walkthrough ↓</a>
           </div>
         </div>
@@ -48,14 +50,14 @@
                 href="../../assets/tavola.jpg?v=2"
                 data-caption="Start with what’s already in the fridge."
                 aria-label="Enlarge Tavöla Discover"
-                ><img loading="lazy" src="../../assets/tavola.jpg?v=2" alt="Tavöla — Discover" /></a>
+                ><img fetchpriority="high" decoding="async" src="../../assets/tavola.jpg?v=2" srcset="../../assets/tavola-480.webp 480w, ../../assets/tavola-800.webp 800w, ../../assets/tavola-1200.webp 1200w" sizes="(max-width: 980px) 94vw, 900px" alt="Tavöla — Discover" /></a>
               <a
                 class="shot"
                 href="../../assets/fridge.jpg"
                 data-caption="A sample fridge photo and a request to use fresh ingredients first."
                 aria-label="Enlarge Tavöla Photo"
                 hidden
-                ><img loading="lazy" src="../../assets/fridge.jpg" alt="Tavöla — Photo"
+                ><img loading="lazy" decoding="async" src="../../assets/fridge.jpg" srcset="../../assets/fridge-480.webp 480w, ../../assets/fridge-800.webp 800w, ../../assets/fridge-1200.webp 1200w" sizes="(max-width: 980px) 94vw, 900px" alt="Tavöla — Photo"
               /></a>
               <a
                 class="shot"
@@ -63,7 +65,7 @@
                 data-caption="A spinach, feta and tomato egg skillet scheduled for 6:30 pm."
                 aria-label="Enlarge Tavöla Plan"
                 hidden
-                ><img loading="lazy" src="../../assets/plan.jpg?v=2" alt="Tavöla — Plan"
+                ><img loading="lazy" decoding="async" src="../../assets/plan.jpg?v=2" srcset="../../assets/plan-480.webp 480w, ../../assets/plan-800.webp 800w, ../../assets/plan-1200.webp 1200w" sizes="(max-width: 980px) 94vw, 900px" alt="Tavöla — Plan"
               /></a>
               <a
                 class="shot"
@@ -71,10 +73,10 @@
                 data-caption="Browse recipes on the go."
                 aria-label="Enlarge Tavöla Mobile"
                 hidden
-                ><img loading="lazy" src="../../assets/larder-mobile.jpg" alt="Tavöla — Mobile"
+                ><img loading="lazy" decoding="async" src="../../assets/larder-mobile.jpg" srcset="../../assets/larder-mobile.webp 390w" sizes="(max-width: 980px) 50vw, 260px" alt="Tavöla — Mobile"
               /></a>
               <a class="shot" href="../../assets/tavola-cook.jpg" data-caption="Follow one step at a time. Check quantities or start a timer without leaving the instructions." aria-label="Enlarge Cook screen" hidden>
-                <img loading="lazy" src="../../assets/tavola-cook.jpg" alt="Follow one step at a time. Check quantities or start a timer without leaving the instructions." />
+                <img loading="lazy" decoding="async" src="../../assets/tavola-cook.jpg" srcset="../../assets/tavola-cook-480.webp 480w, ../../assets/tavola-cook-800.webp 800w, ../../assets/tavola-cook-1200.webp 1200w" sizes="(max-width: 980px) 94vw, 900px" alt="Follow one step at a time. Check quantities or start a timer without leaving the instructions." />
               </a>
               <span class="expand" aria-hidden="true">＋</span>
             </div>
@@ -95,7 +97,7 @@
           <small>Industry internship · Sep 2025 – Feb 2026</small>
         </div>
       </section>
-      <section class="chapter flow">
+      <section class="chapter flow" id="flow">
         <h2>From photo to dinner</h2>
         <div class="nodes" role="group" aria-label="Explore the four steps">
           <button type="button" aria-pressed="true" data-node="0"><small>01</small>Fridge photo</button>
@@ -110,7 +112,7 @@
           <p hidden>Choose a dish and a time. The planner keeps the recipe with the scheduled meal, so the cook can open the steps later without entering the ingredients again.</p>
         </div>
       </section>
-      <section class="chapter engineering">
+      <section class="chapter engineering" id="engineering">
         <h2>Slow images</h2>
         <div>
           <p>A cook needs the method and quantities to get started. Waiting for a generated image adds a second delay and makes a usable recipe depend on an optional service.</p>
@@ -155,6 +157,6 @@
     <footer>
         <a href="../../#work">All work</a><a href="../arcanaverse/">Next · ArcanaVerse ↗</a>
       </footer>
-    <script type="module" src="../../gallery.js?v=8"></script>
+    <script type="module" src="../../gallery.js?v=9"></script>
   </body>
 </html>

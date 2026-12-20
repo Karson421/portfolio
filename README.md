@@ -20,7 +20,19 @@ The three applications share one Ubuntu VM on Azure. Caddy routes each hostname 
 
 Run `sh build.sh && npx --yes serve@14.2.4 dist --listen tcp://localhost:8190` and open [localhost:8190](http://localhost:8190/). Rebuild after edits. Use the print action on the résumé page for a paper copy.
 
+`build.sh` copies `work/`, the root HTML/CSS/JS files and only the assets tracked by Git into a clean `dist/`. Stage any new asset file (`git add`) before building, or it will be left out.
+
 The WebGL effect adapts Pavel Dobryakov’s [WebGL Fluid Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation). See [LICENSE-fluid](LICENSE-fluid). Font licences are in assets.
+
+## Images and motion
+
+Screenshots and editorial photos ship as responsive WebP variants next to the original JPEG/WebP file: `name-480.webp`, `name-800.webp` and (for wide product screenshots) `name-1200.webp`, plus `editorial/dinner|fridge|mountain|paris1|music1-480|800.webp`, `karson-480|800.webp` and a native-size `larder-mobile.webp`. Pages use `srcset`/`sizes`; the originals stay as the `src` fallback, the full-size image in the screenshot viewer and the social share cards. Regenerate a variant with `cwebp`:
+
+```sh
+cwebp -q 80 -m 6 -sharp_yuv -resize 800 0 -metadata none assets/stories.jpg -o assets/stories-800.webp
+```
+
+The Motion toggle stores `prism-motion` (`on` / `off`) in `localStorage`. Without a stored choice, mouse devices get the WebGL ink trail and touch devices stay static; a touch visitor can turn Motion on for the drifting prism wash. `prefers-reduced-motion` always forces the static version and hides the toggle. Case study pages read the same preference.
 
 ## Walkthrough playback check
 
