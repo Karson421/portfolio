@@ -1318,14 +1318,7 @@ footer {gap:18px}
   nav {font-size:12px}
 }
 
-/* Keep the opening frame full height, then bring the introduction in early. */
-body:not(.still) #about {
-  margin-top:-18svh;
-  padding-top:clamp(24px,4svh,56px);
-  min-height:0;
-}
-#about > * {translate:0 var(--intro-shift,18svh)}
-.still #about > * {translate:none}
+#about {min-height:0}
 .degree strong {display:inline-block}
 @media (min-width:761px) {
   #about {grid-template-columns:34% 1fr;gap:8%;max-width:1200px}
@@ -1367,14 +1360,13 @@ body:not(.still) #about {
   background:none;color:inherit;text-decoration:underline;text-underline-offset:5px;
   padding:0;font-size:14px;letter-spacing:-.015em;white-space:nowrap;
 }
-#work:not(.compact) .project-links {display:contents}
+#work .scene > .try {display:flex;margin:0 auto 16px}
 #work:not(.compact) .actions {
   display:grid;
   grid-template-columns:min(158px, 48%) 1fr;
   gap:9px 22px;
 }
-#work:not(.compact) .actions .try {justify-content:center;white-space:nowrap;padding-inline:6px}
-#work:not(.compact) .actions :is(.details-link, .project-git) {justify-self:start}
+#work:not(.compact) .details-link {justify-self:start}
 #work:not(.compact) .details-link span {text-decoration:none;display:inline-block}
 .study .study-actions {gap:5px 20px}
 .compact .case {display:flex;flex-direction:column;align-items:flex-end}
@@ -1503,7 +1495,8 @@ footer a {display:inline-flex;align-items:center}
   .study .study-actions {column-gap:10px}
   .study .study-actions .live-demo {padding-inline:12px;font-size:13px}
   .study .study-actions .link {font-size:13px}
-  #work:not(.compact) .actions .try {font-size:12px}
+  #work:not(.compact) .actions {gap:10px}
+  #work:not(.compact) .details-link {font-size:13px}
 }
 html:has(body.still) {scroll-behavior:auto}
 html:has(body.still)::view-transition-group(*) {animation:none}

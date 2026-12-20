@@ -1,4 +1,4 @@
-@font-face{font-family:Inter;src:url(assets/inter.ttf) format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/inter-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}
 :root{scroll-behavior:smooth;--edge:6vw;--bar:88px;scroll-padding-top:var(--bar)}
 body{margin:0;font:450 16px/1.4 Inter,-apple-system,sans-serif;color:#1d1d1f;background:#fff;-webkit-font-smoothing:antialiased}

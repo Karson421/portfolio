@@ -115,7 +115,6 @@ $('#motion').onclick = () => {
 };
 // The name stays in document order. The header takes over at exactly the same scale.
 const hero = $('.hero'),
-  about = $('#about'),
   title = $('h1'),
   mark = $('.mark');
 const bio = $('.identity p'),
@@ -146,12 +145,9 @@ function renderScroll() {
   scheduled = false;
   const { x, y, ratio, height, bar } = geometry;
   const offset = Math.max(0, scrollY);
-  // Let the introduction follow the moving name without a second scroll pause.
   const end = Math.min(height * 0.69, height * 0.82 - bar);
   const start = height * 0.07;
   const p = window.still ? 0 : ease((offset - start) / Math.max(1, end - start));
-  const reveal = ease(offset / (height * 0.38));
-  about.style.setProperty('--intro-shift', window.still ? '0px' : (18 * (1 - reveal)) + 'svh');
   const dock = window.still ? offset > height * 0.7 : p >= 1;
   const intro = window.still ? 1 : 1 - ease(offset / (height * 0.27));
   const scale = 1 - (1 - ratio) * p;
