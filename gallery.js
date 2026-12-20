@@ -1,4 +1,4 @@
-import { bindGallery } from './viewer.js?v=1';
+import { bindGallery } from './viewer.js?v=2';
 
 const $ = (selector) => document.querySelector(selector);
 try {

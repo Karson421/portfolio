@@ -1,16 +1,26 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="theme-color" content="#ffffff" />
-  <meta
-    name="description"
-    content="Karson Sun — graduate software engineer open to roles in New Zealand. Selected work in mobile apps, AI and web development."
-  />
-  <link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="icon" type="image/png" href="assets/ks.png" />
-  <link rel="icon" type="image/svg+xml" href="assets/ks.svg" /><title>Karson Sun · Selected Work</title>
-  <link rel="stylesheet" href="style.css?v=17" />
-  <link rel="stylesheet" href="edition.css?v=14" />
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Karson Sun — graduate software engineer open to roles in New Zealand. Selected work in mobile apps, AI and web development."
+    />
+    <link rel="canonical" href="https://karson421.github.io/portfolio/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Karson Sun · Selected Work" />
+    <meta property="og:description" content="Karson Sun — graduate software engineer open to roles in New Zealand. Selected work in mobile apps, AI and web development." />
+    <meta property="og:url" content="https://karson421.github.io/portfolio/" />
+    <meta property="og:image" content="https://karson421.github.io/portfolio/assets/karson.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" href="assets/ks.png" />
+    <link rel="icon" type="image/svg+xml" href="assets/ks.svg" />
+    <title>Karson Sun · Selected Work</title>
+    <link rel="stylesheet" href="style.css?v=18" />
+    <link rel="stylesheet" href="edition.css?v=15" />
+  </head>
   <body id="top">
     <header>
       <a class="mark" href="#top" aria-label="Karson Sun home">Karson Sun.</a>
@@ -23,6 +33,13 @@
         <a class="gh" href="https://github.com/Karson421">GitHub ↗</a>
         <a href="#contact">Contact</a>
       </nav>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#play">Playground</a>
+        <a href="https://github.com/Karson421">GitHub ↗</a>
+      </div>
     </header>
     <main>
       <div class="stage">
@@ -42,9 +59,9 @@
         <div class="label">
           <h2>Selected work</h2>
           <button id="view" hidden aria-pressed="false">Index view</button>
-          <div class="index" aria-label="Jump to a project">
+          <nav class="index" aria-label="Jump to a project">
             <a href="#tavola">Tavöla</a><a href="#arcana">ArcanaVerse</a><a href="#pinkbook">Pinkbook</a>
-          </div>
+          </nav>
         </div>
         <article class="project" id="tavola">
           <div class="story">
@@ -421,6 +438,6 @@
       <a href="https://github.com/Karson421">GitHub profile ↗</a>
       <a href="https://github.com/Karson421/portfolio">Portfolio on GitHub ↗</a><a href="#top">Back to top ↑</a>
     </footer>
-    <script type="module" src="site.js?v=24"></script>
+    <script type="module" src="site.js?v=25"></script>
   </body>
 </html>

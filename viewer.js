@@ -2,6 +2,7 @@
 // scrolling and multi-touch gestures to the browser.
 export function swipe(target, move) {
   let start;
+  let swipedAt = 0;
   target.addEventListener('touchstart', (event) => {
     start = event.touches.length === 1 ? event.touches[0] : null;
   }, { passive: true });
@@ -11,8 +12,19 @@ export function swipe(target, move) {
     const dx = event.changedTouches[0].clientX - start.clientX;
     const dy = event.changedTouches[0].clientY - start.clientY;
     start = null;
-    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) move(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      move(dx < 0 ? 1 : -1);
+      swipedAt = Date.now();
+    }
   });
+  // A swipe should not also count as a tap on whatever sits underneath.
+  document.addEventListener('click', (event) => {
+    if (Date.now() - swipedAt < 500) {
+      event.preventDefault();
+      event.stopPropagation();
+      swipedAt = 0;
+    }
+  }, true);
 }
 
 function createViewer() {

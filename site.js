@@ -1,4 +1,4 @@
-import { bindGallery, swipe } from './viewer.js?v=1';
+import { bindGallery, swipe } from './viewer.js?v=2';
 
 const $ = (selector) => document.querySelector(selector);
 $('#copy').hidden = false;
@@ -17,6 +17,35 @@ $('#copy').onclick = async () => {
   clearTimeout(copyTimer);
   copyTimer = setTimeout(() => ($('#copy-status').textContent = ''), 2400);
 };
+
+// Mobile navigation sheet.
+{
+  const toggle = $('.menu-toggle');
+  const sheet = $('#mobile-menu');
+  if (toggle && sheet) {
+    const closeMenu = (focusToggle) => {
+      if (sheet.hidden) return;
+      sheet.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.textContent = 'Menu';
+      if (focusToggle) toggle.focus({ preventScroll: true });
+    };
+    toggle.onclick = () => {
+      const opening = sheet.hidden;
+      sheet.hidden = !opening;
+      toggle.setAttribute('aria-expanded', String(opening));
+      toggle.textContent = opening ? 'Close' : 'Menu';
+      if (opening) sheet.querySelector('a')?.focus({ preventScroll: true });
+    };
+    sheet.addEventListener('click', (event) => {
+      if (event.target.closest('a')) closeMenu(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeMenu(true);
+    });
+  }
+}
+
 const lines = $('.sculpture svg');
 const orbits = $('#orbits');
 for (let i = 0; i < 34; i++) {
@@ -93,11 +122,13 @@ try {
 } catch {}
 let loaded = false;
 function sync() {
-  window.still = reduced.matches || preference;
+  window.still = reduced.matches || preference || !fine.matches;
   $('#motion').hidden = reduced.matches;
   $('#motion').innerHTML = '<b></b> Motion ' + (window.still ? 'off' : 'on');
   $('#motion').setAttribute('aria-pressed', String(!window.still));
   document.body.classList.toggle('still', window.still);
+  // Without WebGL motion (reduced motion, stored preference, touch) keep the static wash.
+  hero.classList.toggle('prism-fallback', window.still);
   measure();
   if (!loaded && !window.still && fine.matches) {
     loaded = true;
