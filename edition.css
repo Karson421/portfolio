@@ -79,6 +79,8 @@ nav a:hover {
 }
 #work:not(.compact) {
   width: 100%;
+  --sage-lilac: #e7e8ed;
+  --lilac-rose: #efdef1;
 }
 #work:not(.compact) .label,
 .chapter,
@@ -95,9 +97,17 @@ nav a:hover {
   min-height: calc(100svh - var(--bar));
   border: 0;
   color: var(--inkColor);
-  background: var(--paper);
+  /* Each pair meets at the same tint, leaving the centre of each project intact. */
+  --blend: clamp(48px, 8svh, 96px);
+  background:
+    linear-gradient(to bottom, var(--from, transparent), transparent var(--blend)),
+    linear-gradient(to top, var(--to, transparent), transparent var(--blend)),
+    var(--paper);
   overflow: clip;
 }
+#work #tavola { --to: var(--sage-lilac); }
+#work #arcana { --from: var(--sage-lilac); --to: var(--lilac-rose); }
+#work #pinkbook { --from: var(--lilac-rose); }
 #tavola,
 .study.tavola {
   --paper: #e2ecdf;
