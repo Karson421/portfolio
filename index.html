@@ -18,8 +18,8 @@
     <link rel="icon" type="image/png" href="assets/ks.png" />
     <link rel="icon" type="image/svg+xml" href="assets/ks.svg" />
     <title>Karson Sun · Selected Work</title>
-    <link rel="stylesheet" href="style.css?v=19" />
-    <link rel="stylesheet" href="edition.css?v=16" />
+    <link rel="stylesheet" href="style.css?v=21" />
+    <link rel="stylesheet" href="edition.css?v=18" />
   </head>
   <body id="top">
     <a class="skip" href="#work">Skip to selected work</a>
@@ -69,7 +69,7 @@
             <small>01　 /　 Industry internship · Team of four</small>
             <h3><a href="work/tavola/">Tavöla</a></h3>
             <h4>From fridge to meal plan</h4>
-            <p>I integrated image recognition so a fridge photo becomes a recipe. The weekly planner helps people use fresh ingredients before they go to waste.</p>
+            <p>I integrated image recognition into a React Native app so cooks can turn a fridge photo into dinner ideas. I also worked on sign-in and multilingual recipes.</p>
             <p class="stack">React Native · TypeScript · ASP.NET Core</p>
             <div class="actions">
               <a class="live-demo" href="https://tavola-20-89-97-249.sslip.io/" target="_blank" rel="noopener noreferrer" aria-label="View demo — Tavöla (opens in a new tab)">View demo <span aria-hidden="true">↗</span></a>
@@ -166,8 +166,8 @@
           <div class="story">
             <small>02　 /　 Web · Streaming AI</small>
             <h3><a href="work/arcanaverse/">ArcanaVerse</a></h3>
-            <h4>One question. Three cards.</h4>
-            <p>I built the card selection flow for AI readings based on a question, profile and three cards. I fixed a loading bug so readers see the answer as it arrives.</p>
+            <h4>AI readings from three cards</h4>
+            <p>The app sends a question and three cards to an AI model through a .NET API. I worked on card selection in React and fixed a bug that cut answers short.</p>
             <p class="stack">React · ASP.NET Core · Server-sent events</p>
             <div class="actions">
               <a class="live-demo" href="https://arcanaverse-20-89-97-249.sslip.io/" target="_blank" rel="noopener noreferrer" aria-label="View demo — ArcanaVerse (opens in a new tab)">View demo <span aria-hidden="true">↗</span></a>
@@ -178,10 +178,10 @@
             <button class="try" aria-expanded="true" data-feature="Show cards">Show interface</button>
             <a class="preview" hidden href="work/arcanaverse/" aria-label="Enlarge ArcanaVerse interface" aria-haspopup="dialog"
               ><img
-                src="assets/reading.jpg"
-                srcset="assets/reading-480.webp 480w, assets/reading-800.webp 800w, assets/reading-1200.webp 1200w"
+                src="assets/question.jpg"
+                srcset="assets/question-480.webp 480w, assets/question-800.webp 800w, assets/question-1200.webp 1200w"
                 sizes="(max-width: 980px) 94vw, (max-width: 1500px) 52vw, 850px"
-                alt="Personalised interpretation of a three-card spread"
+                alt="ArcanaVerse question and theme selection"
                 loading="lazy"
                 decoding="async"
                 width="1280"
@@ -189,9 +189,9 @@
               /><span aria-hidden="true">＋</span></a
             >
             <div class="peek" hidden role="group" aria-label="Preview screens">
-              <button aria-pressed="false" data-screen="0" data-slug="arcanaverse" data-src="assets/question.jpg" data-srcset="assets/question-480.webp 480w, assets/question-800.webp 800w, assets/question-1200.webp 1200w" data-alt="ArcanaVerse — Question">Question</button>
+              <button aria-pressed="true" data-screen="0" data-slug="arcanaverse" data-src="assets/question.jpg" data-srcset="assets/question-480.webp 480w, assets/question-800.webp 800w, assets/question-1200.webp 1200w" data-alt="ArcanaVerse — Question">Question</button>
               <button aria-pressed="false" data-screen="1" data-slug="arcanaverse" data-src="assets/draw.jpg" data-srcset="assets/draw-480.webp 480w, assets/draw-800.webp 800w, assets/draw-1200.webp 1200w" data-alt="ArcanaVerse — Draw">Draw</button>
-              <button aria-pressed="true" data-screen="2" data-slug="arcanaverse" data-src="assets/reading.jpg" data-srcset="assets/reading-480.webp 480w, assets/reading-800.webp 800w, assets/reading-1200.webp 1200w" data-alt="ArcanaVerse — Reading">Reading</button>
+              <button aria-pressed="false" data-screen="2" data-slug="arcanaverse" data-src="assets/reading.jpg" data-srcset="assets/reading-480.webp 480w, assets/reading-800.webp 800w, assets/reading-1200.webp 1200w" data-alt="ArcanaVerse — Reading">Reading</button>
             </div>
             <div class="experiment">
               <div class="oracle">
@@ -217,8 +217,8 @@
             ><img
               loading="lazy"
               decoding="async"
-              src="assets/reading.jpg"
-              srcset="assets/reading-480.webp 480w, assets/reading-800.webp 800w, assets/reading-1200.webp 1200w"
+              src="assets/question.jpg"
+              srcset="assets/question-480.webp 480w, assets/question-800.webp 800w, assets/question-1200.webp 1200w"
               sizes="(max-width: 980px) 32vw, 26vw"
               alt="ArcanaVerse project page"
           /></a>
@@ -228,8 +228,8 @@
           <div class="story">
             <small>03　 /　 Web · Community publishing</small>
             <h3><a href="work/pinkbook/">Pinkbook</a></h3>
-            <h4>A profile for every writer</h4>
-            <p>I built the account screens and user APIs. Writers can choose an avatar or preview their own photo before uploading it.</p>
+            <h4>Accounts for writers</h4>
+            <p>I built the sign-up and profile forms in SvelteKit and the Node.js APIs behind them. An integration test checks that new writers can sign in after registering.</p>
             <p class="stack">SvelteKit · Node.js · SQLite</p>
             <div class="actions">
               <a class="live-demo" href="https://pinkbook-20-89-97-249.sslip.io/" target="_blank" rel="noopener noreferrer" aria-label="View demo — Pinkbook (opens in a new tab)">View demo <span aria-hidden="true">↗</span></a>
@@ -240,10 +240,10 @@
             <button class="try" aria-expanded="true" data-feature="Show covers">Show interface</button>
             <a class="preview" hidden href="work/pinkbook/" aria-label="Enlarge Pinkbook interface" aria-haspopup="dialog"
               ><img
-                src="assets/stories.jpg"
-                srcset="assets/stories-480.webp 480w, assets/stories-800.webp 800w, assets/stories-1200.webp 1200w"
+                src="assets/pinkbook.jpg"
+                srcset="assets/pinkbook-480.webp 480w, assets/pinkbook-800.webp 800w, assets/pinkbook-1200.webp 1200w"
                 sizes="(max-width: 980px) 94vw, (max-width: 1500px) 52vw, 850px"
-                alt="Pinkbook writer’s journal and story search"
+                alt="Pinkbook featured story and community feed"
                 loading="lazy"
                 decoding="async"
                 width="1280"
@@ -251,8 +251,8 @@
               /><span aria-hidden="true">＋</span></a
             >
             <div class="peek" hidden role="group" aria-label="Preview screens">
-              <button aria-pressed="false" data-screen="0" data-slug="pinkbook" data-src="assets/pinkbook.jpg" data-srcset="assets/pinkbook-480.webp 480w, assets/pinkbook-800.webp 800w, assets/pinkbook-1200.webp 1200w" data-alt="Pinkbook — Explore">Explore</button>
-              <button aria-pressed="true" data-screen="1" data-slug="pinkbook" data-src="assets/stories.jpg" data-srcset="assets/stories-480.webp 480w, assets/stories-800.webp 800w, assets/stories-1200.webp 1200w" data-alt="Pinkbook — Your stories">Your stories</button>
+              <button aria-pressed="true" data-screen="0" data-slug="pinkbook" data-src="assets/pinkbook.jpg" data-srcset="assets/pinkbook-480.webp 480w, assets/pinkbook-800.webp 800w, assets/pinkbook-1200.webp 1200w" data-alt="Pinkbook — Explore">Explore</button>
+              <button aria-pressed="false" data-screen="1" data-slug="pinkbook" data-src="assets/stories.jpg" data-srcset="assets/stories-480.webp 480w, assets/stories-800.webp 800w, assets/stories-1200.webp 1200w" data-alt="Pinkbook — Your stories">Your stories</button>
               <button aria-pressed="false" data-screen="2" data-slug="pinkbook" data-src="assets/pinkbook-signup.jpg" data-srcset="assets/pinkbook-signup-480.webp 480w, assets/pinkbook-signup-800.webp 800w, assets/pinkbook-signup-1200.webp 1200w" data-alt="Pinkbook — Sign up">Sign up</button>
             </div>
             <div class="experiment">
@@ -287,8 +287,8 @@
             ><img
               loading="lazy"
               decoding="async"
-              src="assets/stories.jpg"
-              srcset="assets/stories-480.webp 480w, assets/stories-800.webp 800w, assets/stories-1200.webp 1200w"
+              src="assets/pinkbook.jpg"
+              srcset="assets/pinkbook-480.webp 480w, assets/pinkbook-800.webp 800w, assets/pinkbook-1200.webp 1200w"
               sizes="(max-width: 980px) 32vw, 26vw"
               alt="Pinkbook project page"
           /></a>
@@ -297,6 +297,17 @@
         <p class="credit">
           Each project page covers a university team project, my contribution and the changes I made for this portfolio.
         </p>
+      </section>
+      <section id="portfolio" aria-labelledby="portfolio-title">
+        <div>
+          <small>Personal project　 /　 HTML · CSS · JavaScript</small>
+          <h2 id="portfolio-title">This portfolio</h2>
+          <p>I designed and built this site to let you try parts of each project before opening a demo. I added keyboard navigation to the galleries, support for reduced motion and an SVG playground that exports your designs.</p>
+        </div>
+        <div class="source-links">
+          <a href="https://github.com/Karson421/portfolio">View source on GitHub ↗</a>
+          <a href="#play">Try the playground ↓</a>
+        </div>
       </section>
       <section id="about">
         <div class="about-intro">
@@ -333,8 +344,8 @@
           <p class="lead">I build web and mobile apps with <em>React and .NET.</em></p>
           <p>I’m Karson, a University of Auckland graduate with a Master of Information Technology
             and First Class Honours. I’m looking for a graduate frontend or full-stack role in New Zealand.</p>
-          <p>During my software development internship, I worked in a team of four on Tavöla.
-            I integrated image recognition so people could turn a photo of their fridge into recipes.</p>
+          <p>During my internship on a four-person team, I worked on Tavöla’s mobile interface and API integration.
+            I reproduced bugs on phones and desktops, then checked the fixes before each sprint demo.</p>
           <div class="bio-links">
             <a class="link" href="#education">Education ↓</a>
             <a class="link" href="#work">Selected work ↑</a>
@@ -439,7 +450,7 @@
           <small>Playground　 /　 JavaScript + SVG</small>
           <h2>Lines in <em>motion.</em></h2>
           <p>
-            One ellipse, drawn many times. Change the angle between each line and watch the shape unfold.
+            I drew the same ellipse at different angles with JavaScript and SVG. Adjust the layers and rotation, then save your design.
           </p>
           <label for="twist">Rotation <input type="range" min="1" max="90" value="28" id="twist" /><output for="twist">5.6°</output></label>
           <label for="layers">Layers <input type="range" min="8" max="100" value="60" id="layers" /><output for="layers">60</output></label>

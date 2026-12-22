@@ -171,7 +171,7 @@ details a{display:inline-block;margin-bottom:20px;text-decoration:underline;text
 .photo{margin:0;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:2/3}
 .photo img{width:100%;height:100%;object-fit:contain;display:block}
 .photo figcaption{position:absolute;inset:auto 0 0;padding:52px 20px 19px;background:linear-gradient(transparent,#0009);color:white;font-size:13px;display:flex;justify-content:space-between}
-.sculpture{position:absolute;width:41%;aspect-ratio:1;right:-16%;top:-8%;margin:0}
+.sculpture{position:absolute;width:41%;aspect-ratio:1;right:0;top:0;translate:29% -29%;margin:0}
 .sculpture svg{stroke-width:1.85;display:block}
 .portrait .eyebrow{margin-bottom:25px;font-size:15px;letter-spacing:-.02em}
 .portrait .lead{font-weight:455;font-size:clamp(36px,3.85vw,66px)}

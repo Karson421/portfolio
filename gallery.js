@@ -17,10 +17,9 @@ const $ = (selector) => document.querySelector(selector);
 const project = $('.opening .project');
 const shots = [...project.querySelectorAll('.shot')];
 const buttons = [...project.querySelectorAll('.choices button')];
-const preferred = { arcana: 2, pinkbook: 1 }[project.id] || 0;
 const url = new URL(location.href);
 const screen = url.searchParams.get('screen');
-const initial = /^\d+$/.test(screen) && Number(screen) < shots.length ? Number(screen) : preferred;
+const initial = /^\d+$/.test(screen) && Number(screen) < shots.length ? Number(screen) : 0;
 
 function showShot(index) {
   shots.forEach((shot, i) => { shot.hidden = i !== index; });

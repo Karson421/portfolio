@@ -13,8 +13,8 @@
     <link rel="icon" type="image/png" href="../../assets/ks.png" />
     <link rel="icon" type="image/svg+xml" href="../../assets/ks.svg" />
     <title>Pinkbook · Karson Sun</title>
-    <link rel="stylesheet" href="../../style.css?v=19" />
-    <link rel="stylesheet" href="../../edition.css?v=16" />
+    <link rel="stylesheet" href="../../style.css?v=21" />
+    <link rel="stylesheet" href="../../edition.css?v=18" />
   </head>
   <body class="study pinkbook">
     <header class="docked">
@@ -26,7 +26,7 @@
           <small>Project details　 /　 03</small>
           <h1>Pinkbook</h1>
           <p>Accounts and publishing for a community journal</p>
-          <p class="contribution">I built the account screens, user APIs and avatar preview for this publishing app.</p>
+          <p class="contribution">I built registration and profile editing across the SvelteKit frontend and Node.js API.</p>
           <p class="stack">SvelteKit · Node.js · SQLite</p>
           <div class="study-actions">
             <a class="live-demo" href="https://pinkbook-20-89-97-249.sslip.io/" target="_blank" rel="noopener noreferrer" aria-label="View demo — Pinkbook (opens in a new tab)">View demo <span aria-hidden="true">↗</span></a>
@@ -80,12 +80,12 @@
       <section class="chapter" id="role">
         <h2>My role</h2>
         <div>
-          <p>I worked on registration, profile editing and the APIs behind those screens. Writers can switch between a preset avatar and their own image before saving. The search and publishing tools shown in the walkthrough were a team effort.</p>
+          <p>My part of the team project was the account flow, from the registration form to the API that saves a writer’s profile. For this portfolio, I refined how the form handles invalid photos. If a replacement is too large, the writer sees an explanation and keeps the previous selection. The team built the search and publishing tools shown below.</p>
           <small>University team project · Portfolio edition</small>
         </div>
       </section>
       <section class="chapter flow" id="flow">
-        <h2>From sign-up to profile</h2>
+        <h2>Choosing a profile photo</h2>
         <div class="nodes" role="group" aria-label="Explore the four steps">
           <button type="button" aria-pressed="true" data-node="0"><small>01</small>Choose</button>
           <button type="button" aria-pressed="false" data-node="1"><small>02</small>Preview</button>
@@ -100,18 +100,18 @@
         </div>
       </section>
       <section class="chapter engineering" id="engineering">
-        <h2>Photo previews</h2>
+        <h2>From sign-up to sign-in</h2>
         <div>
-          <p>A writer might try several photos before choosing one. Uploading every selection would send files the writer never intended to save.</p>
+          <p>A writer needs to be able to sign in with the account they just created. I connected the SvelteKit forms to the Node.js API. The registration response gives the page the new profile and leaves out the password.</p>
           <details>
-            <summary>Where does the preview live?</summary>
+            <summary>How I handled optional profile photos</summary>
             <p>Svelte creates a temporary browser URL for the selected file. It releases the URL when another photo replaces it or when the component closes.</p>
             <a href="https://github.com/Karson421/pinkbook/blob/6909aae7eba84fd7c9e94daf0a95a445d3e19b20/frontend/src/lib/components/userComponents/UserAvatarRegister.svelte#L8-L32">See the preview lifecycle ↗</a>
             <p>The server accepts one image up to 5 MB, checks its declared type and gives the file a random name. The browser check gives immediate feedback while the server enforces the limit.</p>
             <a href="https://github.com/Karson421/pinkbook/blob/6909aae7eba84fd7c9e94daf0a95a445d3e19b20/backend/src/middleware/upload-icon-middleware.js">See the upload handler ↗</a>
           </details>
-          <h3>Checking registration</h3>
-          <p>An integration test creates a writer with a preset avatar, checks for a 201 response, verifies that the password field is absent and signs in with the new account.</p>
+          <h3>Testing the full account flow</h3>
+          <p>The integration test registers a writer with a preset avatar, checks the returned username and verifies that the password field is absent. It then signs in with those same credentials to confirm the new account works.</p>
           <a class="test-link" href="https://github.com/Karson421/pinkbook/blob/6909aae7eba84fd7c9e94daf0a95a445d3e19b20/backend/test/showcase-flow.test.js#L120-L145">Read the registration test ↗</a>
         </div>
       </section>
@@ -140,6 +140,6 @@
       </section>
       </main>
     <footer><a href="../../#work">All work</a><a href="../tavola/">Next · Tavöla ↗</a></footer>
-    <script type="module" src="../../gallery.js?v=9"></script>
+    <script type="module" src="../../gallery.js?v=10"></script>
   </body>
 </html>

@@ -13,8 +13,8 @@
     <link rel="icon" type="image/png" href="../../assets/ks.png" />
     <link rel="icon" type="image/svg+xml" href="../../assets/ks.svg" />
     <title>Tavöla · Karson Sun</title>
-    <link rel="stylesheet" href="../../style.css?v=19" />
-    <link rel="stylesheet" href="../../edition.css?v=16" />
+    <link rel="stylesheet" href="../../style.css?v=21" />
+    <link rel="stylesheet" href="../../edition.css?v=18" />
   </head>
   <body class="study tavola">
     <header class="docked">
@@ -26,7 +26,7 @@
           <small>Project details　 /　 01</small>
           <h1>Tavöla</h1>
           <p>Meal planning from a fridge photo</p>
-          <p class="contribution">I integrated fridge photo recognition and worked on sign-in and profiles.</p>
+          <p class="contribution">I connected the React Native app to image recognition and worked on sign-in and profiles.</p>
           <p class="stack">React Native · TypeScript · ASP.NET Core</p>
           <div class="study-actions">
             <a class="live-demo" href="https://tavola-20-89-97-249.sslip.io/" target="_blank" rel="noopener noreferrer" aria-label="View demo — Tavöla (opens in a new tab)">View demo <span aria-hidden="true">↗</span></a>
@@ -93,7 +93,7 @@
       <section class="chapter" id="role">
         <h2>My role</h2>
         <div>
-          <p>As a software development intern on a four-person team, I connected fridge photos to recipe generation. I also worked on Google sign-in, user profiles and multilingual recipes. In two-week sprints, I reproduced bugs on mobile and desktop and checked the fixes before demos.</p>
+          <p>I worked in a team of four on the mobile interface and its connection to the .NET API. Alongside photo recognition and Google sign-in, I worked on language selection and the fallback for recipes missing a translation. In two-week sprints, I reproduced issues on mobile and desktop and verified fixes before demos.</p>
           <small>Industry internship · Sep 2025 – Feb 2026</small>
         </div>
       </section>
@@ -113,43 +113,41 @@
         </div>
       </section>
       <section class="chapter engineering" id="engineering">
-        <h2>Slow images</h2>
+        <h2>Recipes load first</h2>
         <div>
-          <p>A cook needs the method and quantities to get started. Waiting for a generated image adds a second delay and makes a usable recipe depend on an optional service.</p>
+          <p>A cook can start as soon as the ingredients and steps are ready. In this version, Tavöla shows the recipe first and requests the dish photo separately. If the photo never loads, the recipe still opens.</p>
           <details>
-            <summary>How can a recipe work without its image?</summary>
+            <summary>How the app matches photos to recipes</summary>
             <p>The React Native screen adds the recipes to the conversation before requesting their images. Each response updates the matching recipe by ID, even if the second image arrives first.</p>
             <a href="https://github.com/Karson421/tavola/blob/da24cdf6c5f20c4418b16d2abae46c9d2067f484/frontend/src/screens/AIModalScreen.tsx#L805-L819">See the update order ↗</a>
             <p>If the image service is unavailable, the client returns an empty image reference. The recipe stays on screen with a placeholder.</p>
             <a href="https://github.com/Karson421/tavola/blob/da24cdf6c5f20c4418b16d2abae46c9d2067f484/frontend/src/services/recipeCovers.ts">See the fallback ↗</a>
           </details>
-          <h3>Checking the failure path</h3>
-          <p>In a quota test, the image endpoint returned HTTP 429. The recipe still opened with its ingredients and steps. The walkthrough below shows the separate path from choosing a dish to scheduling dinner.</p>
+          <h3>What happened when the image service hit its limit</h3>
+          <p>During testing, the image service rejected a request because it had reached its limit (HTTP 429). I could still open the recipe and follow every step.</p>
         </div>
       </section>
 
       <section class="walk" id="walkthrough">
         <details>
-          <summary>From fridge to dinner <small>Watch walkthrough</small></summary>
-          <p class="film-note">Expo sends the photo and preferences to the ASP.NET Core API. Recipe text is ready to use while the dish image loads separately. This recording shows Tavöla under its former name, Larder.</p>
+          <summary>Planning tomorrow’s dinner <small>Watch walkthrough</small></summary>
+          <p class="film-note">Choose a recipe in Discover, set a date and time, then check that the meal appears in the weekly plan.</p>
           <div class="chapters" role="group" aria-label="Video chapters">
-            <button type="button" data-time="0"><time datetime="PT0S">0:00</time> Add a fridge photo</button>
-            <button type="button" data-time="4"><time datetime="PT4S">0:04</time> Set preferences</button>
-            <button type="button" data-time="9"><time datetime="PT9S">0:09</time> Compare recipes</button>
-            <button type="button" data-time="15"><time datetime="PT15S">0:15</time> Open the recipe</button>
-            <button type="button" data-time="19"><time datetime="PT19S">0:19</time> Plan dinner</button>
+            <button type="button" data-time="0"><time datetime="PT0S">0:00</time> Browse recipes</button>
+            <button type="button" data-time="3"><time datetime="PT3S">0:03</time> Open Chicken à la King</button>
+            <button type="button" data-time="7"><time datetime="PT7S">0:07</time> Choose tomorrow’s dinner</button>
+            <button type="button" data-time="14"><time datetime="PT14S">0:14</time> Check the week plan</button>
           </div>
           <video
             playsinline
             controls
             preload="none"
             poster="../../assets/tavola.jpg?v=2"
-            src="../../assets/larder.mp4?v=2"
+            src="../../assets/larder.mp4?v=3"
             aria-label="Tavöla walkthrough"
           ></video>
           <p class="caption">
-            An AI-generated sample fridge photo leads to a spinach, feta and tomato egg skillet. Open the
-            recipe and schedule it for 6:30 pm. Generation time shortened.
+            Chicken à la King, scheduled for tomorrow at 6:30 pm. Pauses shortened.
           </p>
         </details>
       </section>
@@ -157,6 +155,6 @@
     <footer>
         <a href="../../#work">All work</a><a href="../arcanaverse/">Next · ArcanaVerse ↗</a>
       </footer>
-    <script type="module" src="../../gallery.js?v=9"></script>
+    <script type="module" src="../../gallery.js?v=10"></script>
   </body>
 </html>

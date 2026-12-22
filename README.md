@@ -36,4 +36,4 @@ The Motion toggle stores `prism-motion` (`on` / `off`) in `localStorage`. Withou
 
 ## Walkthrough playback check
 
-Serve MP4 files with byte ranges enabled. A request with `Range: bytes=0-99` should return HTTP 206 and a Content-Range header. From a fresh tab, open the final chapter of each case study before playing the video. Tavöla should start near 0:19, ArcanaVerse near 0:16 and Pinkbook near 0:05. Collapse the walkthrough and verify playback pauses.
+Serve MP4 files with byte ranges enabled. A request with `Range: bytes=0-99` should return HTTP 206 and a Content-Range header. From a fresh tab, open the final chapter of each case study before playing the video. Tavöla should start near 0:14, ArcanaVerse near 0:19 and Pinkbook near 0:05. Collapse the walkthrough and verify playback pauses.

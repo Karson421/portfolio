@@ -2,19 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="description" content="ArcanaVerse case study — a live tarot reading from three cards, streamed one card at a time." />
+    <meta name="description" content="ArcanaVerse case study — how a React app displays an AI answer as it arrives from a .NET API." />
     <link rel="canonical" href="https://karson421.github.io/portfolio/work/arcanaverse/" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="ArcanaVerse · Karson Sun" />
-    <meta property="og:description" content="ArcanaVerse case study — a live tarot reading from three cards, streamed one card at a time." />
+    <meta property="og:description" content="ArcanaVerse case study — how a React app displays an AI answer as it arrives from a .NET API." />
     <meta property="og:url" content="https://karson421.github.io/portfolio/work/arcanaverse/" />
     <meta property="og:image" content="https://karson421.github.io/portfolio/assets/arcana.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="../../assets/ks.png" />
     <link rel="icon" type="image/svg+xml" href="../../assets/ks.svg" />
     <title>ArcanaVerse · Karson Sun</title>
-    <link rel="stylesheet" href="../../style.css?v=19" />
-    <link rel="stylesheet" href="../../edition.css?v=16" />
+    <link rel="stylesheet" href="../../style.css?v=21" />
+    <link rel="stylesheet" href="../../edition.css?v=18" />
   </head>
   <body class="study arcana">
     <header class="docked">
@@ -25,8 +25,8 @@
         <div class="case-intro">
           <small>Project details　 /　 02</small>
           <h1>ArcanaVerse</h1>
-          <p>A live reading from three cards</p>
-          <p class="contribution">I built the card selection flow and fixed how React displays a live reading.</p>
+          <p>An AI reading based on your question and three cards</p>
+          <p class="contribution">I worked on the React card picker and fixed how the page displays answers from the .NET API.</p>
           <p class="stack">React · ASP.NET Core · Server-sent events</p>
           <div class="study-actions">
             <a class="live-demo" href="https://arcanaverse-20-89-97-249.sslip.io/" target="_blank" rel="noopener noreferrer" aria-label="View demo — ArcanaVerse (opens in a new tab)">View demo <span aria-hidden="true">↗</span></a>
@@ -83,7 +83,7 @@
       <section class="chapter" id="role">
         <h2>My role</h2>
         <div>
-          <p>I worked on card selection and the reading screen. In the portfolio edition, I traced an early error message to a mismatch between the loading state in the React hook and the field the page read. I also added a guard so a second tap cannot start another request while the first is running.</p>
+          <p>On the team, I built early card components and worked on how they shared the user’s selection. For this portfolio, I traced a premature error message to the reading screen. It checked the wrong loading flag while waiting for the first words. I corrected that check and blocked duplicate requests from repeated taps.</p>
           <small>University team project · Portfolio edition</small>
         </div>
       </section>
@@ -97,24 +97,24 @@
         </div>
         <div class="explain" aria-live="polite">
           <p>Ask a question or pick a theme, then choose three cards. The live app generates a reading. The cards on the portfolio homepage give a sample response.</p>
-          <p hidden>The API looks up the selected cards and available profile details. It combines them with the question so the same cards can lead to different readings.</p>
+          <p hidden>The .NET backend checks the three card IDs and looks up their names. It sends the names and the question to an AI model through an API.</p>
           <p hidden>ASP.NET Core sends each piece of the answer as a server-sent event. JSON encoding preserves line breaks inside the text.</p>
           <p hidden>React shows the first complete piece as soon as it arrives, then adds the rest. Once the stream ends, the app saves the accumulated answer.</p>
         </div>
       </section>
       <section class="chapter engineering" id="engineering">
-        <h2>Partial answers</h2>
+        <h2>When answers cut off</h2>
         <div>
-          <p>The connection could be healthy even when the screen showed only a card name. A network read can end halfway through a character or contain several updates at once.</p>
+          <p>Some readers saw just a card name even though the AI kept sending text. I fixed the React page so it shows each complete message immediately and holds on to unfinished text until the next part arrives.</p>
           <details>
-            <summary>How does React know when a message is complete?</summary>
+            <summary>How the page puts the answer back together</summary>
             <p>A streaming decoder preserves split characters. The reader keeps incomplete events in a buffer and adds complete messages to the answer in order.</p>
             <a href="https://github.com/Karson421/arcanaverse/blob/b6305c60caf1221654c627be1444dd05e2b632d7/frontend/src/hooks/useFortuneStream.js">Inspect the stream reader ↗</a>
             <p>A separate loading state covers the wait for the first words. While a request is active, a second tap cannot start another one.</p>
             <a href="https://github.com/Karson421/arcanaverse/blob/b6305c60caf1221654c627be1444dd05e2b632d7/frontend/src/__tests__/fortuneStream.test.jsx">Read the regression tests ↗</a>
           </details>
-          <h3>What the tests catch</h3>
-          <p>Two tests feed Markdown and JSON responses to the reader one byte at a time, including an accented character. They compare the displayed and saved text. A third test checks that two taps send one request and that text appears before the connection closes.</p>
+          <h3>Testing slow responses and double taps</h3>
+          <p>I tested the fix by sending answers one byte at a time, including words with accents. The tests check that the displayed and saved answers match, that text appears before the response ends and that two quick taps send only one request.</p>
         </div>
       </section>
 
@@ -124,25 +124,26 @@
           <p class="film-note">The question and the selected cards give the model context. The .NET API streams the answer over server-sent events so React can display the reading as it arrives.</p>
           <div class="chapters" role="group" aria-label="Video chapters">
             <button type="button" data-time="0"><time datetime="PT0S">0:00</time> Ask a question</button>
-            <button type="button" data-time="6"><time datetime="PT6S">0:06</time> Draw three cards</button>
-            <button type="button" data-time="16"><time datetime="PT16S">0:16</time> Read the live answer</button>
+            <button type="button" data-time="8"><time datetime="PT8S">0:08</time> Reveal three cards</button>
+            <button type="button" data-time="13"><time datetime="PT13S">0:13</time> See the reading</button>
+            <button type="button" data-time="19"><time datetime="PT19S">0:19</time> Read the AI answer</button>
           </div>
           <video
             playsinline
             controls
             preload="none"
             poster="../../assets/question.jpg"
-            src="../../assets/arcana.mp4"
+            src="../../assets/arcana.mp4?v=2"
             aria-label="ArcanaVerse walkthrough"
           ></video>
           <p class="caption">
             Ask how to feel at home in a new city, then draw three cards and watch the answer stream in.
-            Waiting time shortened.
+            Recorded in the live demo with a sample account.
           </p>
         </details>
       </section>
       </main>
     <footer><a href="../../#work">All work</a><a href="../pinkbook/">Next · Pinkbook ↗</a></footer>
-    <script type="module" src="../../gallery.js?v=9"></script>
+    <script type="module" src="../../gallery.js?v=10"></script>
   </body>
 </html>
