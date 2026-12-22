@@ -10,6 +10,18 @@ Explore three university team projects through live applications, interactive ca
 | [ArcanaVerse](https://arcanaverse-20-89-97-249.sslip.io/) | React · Vite · ASP.NET Core 10 · SQLite | [Case study](https://karson421.github.io/portfolio/work/arcanaverse/) · [GitHub](https://github.com/Karson421/arcanaverse) |
 | [Pinkbook](https://pinkbook-20-89-97-249.sslip.io/) | SvelteKit · Express · Node.js · SQLite | [Case study](https://karson421.github.io/portfolio/work/pinkbook/) · [GitHub](https://github.com/Karson421/pinkbook) |
 
+| Recipe planning | Card selection | Story discovery |
+| --- | --- | --- |
+| ![Tavöla week plan](assets/plan-480.webp) | ![ArcanaVerse draw](assets/draw-480.webp) | ![Pinkbook feed](assets/pinkbook-480.webp) |
+
+## Engineering decisions
+
+I built the portfolio with HTML, CSS and JavaScript. A reviewer can open a specific product screen without signing in to the demo or running an API.
+
+- **Shareable state.** [Gallery navigation](gallery.js) checks the requested screen index and updates the image, caption and pressed state together. Try [the second ArcanaVerse screen](https://karson421.github.io/portfolio/work/arcanaverse/?screen=1), then replace the index with 99 to check the fallback.
+- **Loading cost.** [Project pages](work/tavola/index.html) offer smaller images to narrow screens. The selected image gets priority while hidden views can load later. [The viewer](viewer.js) opens the full-size version.
+- **Motion preferences.** [The homepage](site.js) and case studies share a saved preference. The system reduced-motion setting takes priority.
+
 ## What to look for
 
 The three case studies describe university team projects. Each page separates my contribution from the wider product. I built the [portfolio itself](https://karson421.github.io/portfolio/#portfolio) as a personal project, including the interactive previews and the [SVG playground](https://karson421.github.io/portfolio/#play).
@@ -28,7 +40,23 @@ The three applications share one Ubuntu VM on Azure. Caddy routes each hostname 
 
 ## Local preview
 
-Run `sh build.sh && npx --yes serve@14.2.4 dist --listen tcp://localhost:8190` and open [localhost:8190](http://localhost:8190/). Rebuild after edits. Use the print action on the résumé page for a paper copy.
+Install Git, Node.js with npm, tar and a POSIX shell. No environment file, database or API key is required. The external demo links still point to the hosted apps.
+
+```sh
+git clone https://github.com/Karson421/portfolio.git
+cd portfolio
+sh build.sh
+npx --yes serve@14.2.4 dist --listen tcp://localhost:8190
+```
+
+Open [localhost:8190](http://localhost:8190/), select a case study and check [the printable CV](http://localhost:8190/profile.html). Run the checks below from a second terminal in the repository. Stop the server with Ctrl+C.
+
+```sh
+curl -fsSI http://localhost:8190/profile.html
+curl -fsS -D - -o /dev/null -H 'Range: bytes=0-99' http://localhost:8190/assets/arcana.mp4
+```
+
+Rebuild after edits. Use the print action on the résumé page for a paper copy.
 
 `build.sh` copies `work/`, the root HTML/CSS/JS files and only the assets tracked by Git into a clean `dist/`. Stage any new asset file (`git add`) before building, or it will be left out.
 
