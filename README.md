@@ -40,6 +40,8 @@ The three applications share one Ubuntu VM on Azure. Caddy routes each hostname 
 
 ## Local preview
 
+Verified from a fresh clone on macOS arm64 with Node.js 26.13.1 and npm 11.20.0.
+
 Install Git, Node.js with npm, tar and a POSIX shell. No environment file, database or API key is required. The external demo links still point to the hosted apps.
 
 ```sh
@@ -52,11 +54,11 @@ npx --yes serve@14.2.4 dist --listen tcp://localhost:8190
 Open [localhost:8190](http://localhost:8190/), select a case study and check [the printable CV](http://localhost:8190/profile.html). Run the checks below from a second terminal in the repository. Stop the server with Ctrl+C.
 
 ```sh
-curl -fsSI http://localhost:8190/profile.html
+curl -fsSIL http://localhost:8190/profile.html
 curl -fsS -D - -o /dev/null -H 'Range: bytes=0-99' http://localhost:8190/assets/arcana.mp4
 ```
 
-Rebuild after edits. Use the print action on the résumé page for a paper copy.
+The CV request should end at HTTP 200 after a redirect. The video should return HTTP 206. Rebuild after edits. Use the print action on the résumé page for a paper copy.
 
 `build.sh` copies `work/`, the root HTML/CSS/JS files and only the assets tracked by Git into a clean `dist/`. Stage any new asset file (`git add`) before building, or it will be left out.
 
