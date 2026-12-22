@@ -773,6 +773,8 @@ nav a:hover {
   position: absolute;
   inset: 0;
   z-index: -1;
+  /* Fade the moving highlight into the white section above. */
+  mask-image: linear-gradient(to bottom, transparent, #0002 7%, #000d 21%, #000 28%);
   background: radial-gradient(
     circle at var(--x, 50%) var(--y, 80%),
     #fff9 1%,
