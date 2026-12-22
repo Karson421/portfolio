@@ -1,6 +1,6 @@
 # Karson Sun · Graduate Software Engineer
 
-[Portfolio](https://karson421.github.io/portfolio/) · [Résumé](https://karson421.github.io/portfolio/profile.html)
+**Please [click here to visit my portfolio website](https://karson421.github.io/portfolio/) or [view my CV online](https://karson421.github.io/portfolio/profile.html).**
 
 Explore three university team projects through live applications, interactive case studies and code examples.
 
