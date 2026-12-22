@@ -20,7 +20,7 @@
 
 1. 首次运行 `sh init-env.sh`，填写 .env 中三个不含协议和端口的域名。密钥由本机随机生成，绝不提交 .env 或 secrets。备份 .env，尤其已有 PostgreSQL 卷时不要重新生成密码。固定子网为 172.28.84.0/24，代理独占 .254。与已有网络冲突时同时更改 Compose 中子网、代理地址和两处 TrustedProxy。
 2. 如需 Google 身份验证，ArcanaVerse 在 Firebase 开启邮件密码及 Google，加入正式域名，填写 VITE_FIREBASE_*。把管理员凭据挂到 secrets/firebase.json，仅让运行用户可读。Tavöla 分别填写 GOOGLE_CLIENT_ID 和 GOOGLE_IOS_ID，并配置 Google 登录回调。客户端 ID 可以公开，服务端私钥不得进入前端。未配置时可使用独立访客流程。
-3. 两个服务分别设置 ARCANA_AI_KEY、LARDER_AI_KEY。缺少时不发出推理请求。启用前在服务商处确认模型、视觉能力及余额上限。配额为单实例按 UTC 日期限制的请求次数，不是精确的货币预算，也不保护其他使用同一密钥的服务。按项目设置上游限额，关掉自动充值。未核实预算先留空。
+3. 当前 Compose 将 ARCANA_AI_KEY、LARDER_AI_KEY 分别传给两个后端的 OPENCODE_API_KEY。若另行配置 Gemini 等服务，需分别检查其开关和额度。本地规则命中的请求在扣额前返回；未命中仍可能调用模型。启用前在服务商处确认模型、视觉能力及余额上限。配额为单实例按 UTC 日期限制的请求次数，不是精确的货币预算，也不保护其他使用同一密钥的服务。按项目设置上游限额，关掉自动充值。未核实预算先留空。
 4. 执行 `sh build-web.sh`，三套网页生成在 sites，初始菜单在 catalogue.json。确认 `docker compose config -q` 成功，执行 `docker compose up -d --build`。启动后用 `docker compose ps` 和 `sh check.sh` 查看服务。首次初始化 PostgreSQL 包括 pg_trgm。仅对新建的专用库初始化，已有数据库先备份并评估结构变更。
 5. 本机预演设置 BIND_IP=127.0.0.1、HTTP_PORT=19580、HTTPS_PORT=19543、ORIGIN_SUFFIX=:19543，分别设置 blog.localhost、arcana.localhost、larder.localhost。Caddy 给 localhost 使用本地证书，仅在隔离测试客户端中信任。公网使用正常证书，ORIGIN_SUFFIX 留空。公开时切勿沿用测试密钥或测试用户数据。
 
@@ -49,6 +49,12 @@
   gh run view <run-id> -R Karson421/arcanaverse --log-failed
   ```
   通常 5–6 分钟内完成。只有最新 main 提交会被安装，旧运行会被标记 Superseded。
+
+### 访客数据与升级核验
+
+Tavöla 启用 `Larder__SeedCatalogue` 后，启动时为已有 PostgreSQL 库补建 `"DemoPlans"` 表。每个访客的 `LastMonday` 记录已处理到的最后一周的周一。已有会话通过 `/api/guest-session` 进入时，在事务中锁定对应用户行，避免多个标签页重复补餐。不要为刷新演示而清空表或重置进度。
+
+排餐以奥克兰周一为界，AI 配额按 UTC 日期统计。访客 Cookie 的有效期分别为 Tavöla 7 天、Pinkbook 24 小时和 ArcanaVerse 1 小时。浏览器清除站点数据不会清空服务器数据库或重置 AI 额度。按[验收清单](DEMO-CHECKS.md)检查新访客、回访、清空一周和跨周场景。
 
 ### 首次安装或重装部署器
 

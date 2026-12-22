@@ -10,6 +10,16 @@ Explore three university team projects through live applications, interactive ca
 | [ArcanaVerse](https://arcanaverse-20-89-97-249.sslip.io/) | React · Vite · ASP.NET Core 10 · SQLite | [Case study](https://karson421.github.io/portfolio/work/arcanaverse/) · [GitHub](https://github.com/Karson421/arcanaverse) |
 | [Pinkbook](https://pinkbook-20-89-97-249.sslip.io/) | SvelteKit · Express · Node.js · SQLite | [Case study](https://karson421.github.io/portfolio/work/pinkbook/) · [GitHub](https://github.com/Karson421/pinkbook) |
 
+## What to look for
+
+The three case studies describe university team projects. Each page separates my contribution from the wider product. I built the [portfolio itself](https://karson421.github.io/portfolio/#portfolio) as a personal project, including the interactive previews and the [SVG playground](https://karson421.github.io/portfolio/#play).
+
+| Project | First screen | Engineering example |
+| --- | --- | --- |
+| Tavöla | Discover | Recipes remain usable if a dish image fails to load. |
+| ArcanaVerse | Question | React assembles streamed AI text even when the network splits a character. |
+| Pinkbook | Explore | A registration test checks the returned profile and signs in with the new account. |
+
 ## How it runs
 
 GitHub Pages serves the static portfolio. A push to `main` builds and publishes only `dist/`. The homepage interactions work without AI credentials.
@@ -34,6 +44,14 @@ cwebp -q 80 -m 6 -sharp_yuv -resize 800 0 -metadata none assets/stories.jpg -o a
 
 The Motion toggle stores `prism-motion` (`on` / `off`) in `localStorage`. Without a stored choice, mouse devices get the WebGL ink trail and touch devices stay static; a touch visitor can turn Motion on for the drifting prism wash. `prefers-reduced-motion` always forces the static version and hides the toggle. Case study pages read the same preference.
 
+## Gallery and colour checks
+
+The homepage and case studies use the same 11 views (5 Tavöla, 3 ArcanaVerse, 3 Pinkbook). Keep the pressed button, image, alt text and caption consistent. The case study reads a zero-based `?screen=` index. Missing or invalid values open the first view. Check the full preview and reload a link to a later screen.
+
+In [edition.css](edition.css), adjacent projects share an edge colour. Each side fades into its own background over `clamp(48px, 8svh, 96px)`. Only the two internal joins blend. The outer edges against white stay distinct. The Let’s talk highlight uses a separate mask that reaches full opacity 28% down the section. Check the top edge with motion on, then check reduced motion.
+
 ## Walkthrough playback check
+
+The Tavöla recording follows Chicken à la King from Discover to tomorrow’s dinner. The ArcanaVerse recording asks “How can I feel more at home in a new city?” and shows the three cards and the English answer. Pinkbook demonstrates title search and sorting.
 
 Serve MP4 files with byte ranges enabled. A request with `Range: bytes=0-99` should return HTTP 206 and a Content-Range header. From a fresh tab, open the final chapter of each case study before playing the video. Tavöla should start near 0:14, ArcanaVerse near 0:19 and Pinkbook near 0:05. Collapse the walkthrough and verify playback pauses.
