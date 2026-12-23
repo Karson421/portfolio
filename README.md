@@ -62,7 +62,7 @@ The CV request should end at HTTP 200 after a redirect. The video should return 
 
 `build.sh` copies `work/`, the root HTML/CSS/JS files and only the assets tracked by Git into a clean `dist/`. Stage any new asset file (`git add`) before building, or it will be left out.
 
-The WebGL effect adapts Pavel Dobryakov’s [WebGL Fluid Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation). See [LICENSE-fluid](LICENSE-fluid). Font licences are in assets.
+The WebGL effect adapts Pavel Dobryakov’s [WebGL Fluid Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Font licences are in assets.
 
 ## Images and motion
 
